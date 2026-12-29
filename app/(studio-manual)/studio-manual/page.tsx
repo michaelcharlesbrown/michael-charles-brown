@@ -17,13 +17,13 @@ export default function StudioManualPage() {
               that should not have to be rediscovered on the next record.
             </p>
             <div className={styles.meta}>
-              <span className={styles.pill}>Version 0.3</span>
+              <span className={styles.pill}>Version 0.4</span>
               <span className={styles.pill}>December 2026</span>
               <span className={styles.pill}>44.1 kHz / 24-bit</span>
               <span className={styles.pill}>Ableton Live 12 (Live 13 upgrade included)</span>
               <span className={styles.pill}>
-                Last update: Recovered the January drum and bass sessions — phase-coherent
-                recording, silent drum key, sidechain compression, and troubleshooting.
+                Last update: Line In. One chain through the LA-610 for every instrument that
+                plugs in.
               </span>
             </div>
           </div>
@@ -129,15 +129,194 @@ export default function StudioManualPage() {
             </div>
           </section>
 
+          <section id="line-in">
+            <h2>Line In</h2>
+            <p className={styles.lead}>
+              Everything you record comes in one of two ways: a cable or a microphone. This is
+              the cable side, and it is solved.
+            </p>
+
+            <div className={styles.grid}>
+              <div className={styles.card}>
+                <div className={styles.label}>Line in</div>
+                <div className={styles.value}>One chain</div>
+                <div className={styles.small}>
+                  Guitar, bass, Rhodes, synths. All of it goes through the LA-610, which stays
+                  wired up for good.
+                </div>
+              </div>
+              <div className={styles.card}>
+                <div className={styles.label}>Microphone</div>
+                <div className={styles.value}>Straight to the Apollo</div>
+                <div className={styles.small}>
+                  Voice, acoustic guitar, drums, percussion. See <a href="#recording">Recording</a>.
+                </div>
+              </div>
+            </div>
+
+            <h3>How it works</h3>
+            <p>
+              Unplug the guitar, plug in the bass. That is the whole changeover. Every instrument
+              goes into the Countryman DI, and the Countryman sends it two places at once.
+            </p>
+            <div className={styles.grid}>
+              <div className={`${styles.card} ${styles.full}`}>
+                <div className={styles.label}>Channel 1 · the pure one</div>
+              <div className={styles.chain}>
+                <span className={styles.node}>Instrument</span>
+                <span className={styles.arrow}>→</span>
+                <span className={styles.node}>Countryman, XLR out</span>
+                <span className={styles.arrow}>→</span>
+                <span className={styles.node}>LA-610 mic input</span>
+                <span className={styles.arrow}>→</span>
+                <span className={styles.node}>Apollo 1</span>
+              </div>
+                <p className={styles.small}>
+                  The main sound. No pedals, ever. The 610 just does what it does best.
+                </p>
+              </div>
+              <div className={`${styles.card} ${styles.full}`}>
+                <div className={styles.label}>Channel 2 · the playground</div>
+              <div className={styles.chain}>
+                <span className={styles.node}>Same instrument</span>
+                <span className={styles.arrow}>→</span>
+                <span className={styles.node}>Countryman, AMP jack</span>
+                <span className={styles.arrow}>→</span>
+                <span className={styles.node}>Pedals, on or off</span>
+                <span className={styles.arrow}>→</span>
+                <span className={styles.node}>Apollo 2, Hi-Z</span>
+              </div>
+                <p className={styles.small}>
+                  Go wild here. Pedals, amp models, effects in the box, or nothing at all.
+                </p>
+              </div>
+            </div>
+            <div className={styles.callout}>
+              <strong>Record both, every time.</strong> However strange channel 2 gets, channel 1
+              is always there to fall back on.
+            </div>
+
+            <h3>LA-610 settings: guitar</h3>
+            <p>
+              Dialed in December 2026 with the humbuckers. Full, bright, lush. This is home
+              position. Everything else starts from here.
+            </p>
+            <table>
+              <tbody>
+                <tr>
+                  <th>Control</th>
+                  <th>Setting</th>
+                </tr>
+                <tr>
+                  <td>Input</td>
+                  <td>Mic, 500 ohm</td>
+                </tr>
+                <tr>
+                  <td>Pad</td>
+                  <td>-15 dB, on</td>
+                </tr>
+                <tr>
+                  <td>Gain</td>
+                  <td>-10</td>
+                </tr>
+                <tr>
+                  <td>Level</td>
+                  <td>About 8.5</td>
+                </tr>
+                <tr>
+                  <td>Low EQ</td>
+                  <td>Down one notch at 200 Hz</td>
+                </tr>
+                <tr>
+                  <td>High EQ</td>
+                  <td>Up one notch at 10 kHz</td>
+                </tr>
+                <tr>
+                  <td>Peak Reduction</td>
+                  <td>About 1.5</td>
+                </tr>
+                <tr>
+                  <td>Compressor Gain</td>
+                  <td>About 6.5</td>
+                </tr>
+              </tbody>
+            </table>
+            <p>
+              What finally made it click: the humbuckers were hitting the front end too hard.
+              Gain all the way down, plus the pad, plus 500 ohm, fixed it.
+            </p>
+
+            <h3>LA-610 settings: everything else</h3>
+            <table>
+              <tbody>
+                <tr>
+                  <th>Instrument</th>
+                  <th>Starting point</th>
+                  <th>Exact settings</th>
+                </tr>
+                <tr>
+                  <td>Bass</td>
+                  <td>Pedals off. EQ and compression zeroed out.</td>
+                  <td>To log</td>
+                </tr>
+                <tr>
+                  <td>Rhodes</td>
+                  <td>Guitar settings, small tweaks.</td>
+                  <td>To log</td>
+                </tr>
+                <tr>
+                  <td>Synths</td>
+                  <td>Guitar settings, synth volume low. Bring it up slowly.</td>
+                  <td>To log</td>
+                </tr>
+              </tbody>
+            </table>
+
+            <h3>In Ableton</h3>
+            <p>
+              Build it once as a track group called One Chain, with two mono tracks: 610 (input 1)
+              and Playground (input 2). Save it to the Track Groups folder. Starting anything is
+              then two moves: drag in the group, plug in the instrument.
+            </p>
+
+            <h3>If something sounds off</h3>
+            <ul>
+              <li>
+                <strong>Thin when both channels are up:</strong> a pedal may be flipping or
+                delaying the signal. Flip the polarity on channel 2, or nudge it into line.
+              </li>
+              <li>
+                <strong>Channel 1 gets dull when a fuzz is plugged in:</strong> put a buffered
+                pedal first in line, like a tuner. Some fuzzes drag down the pickups.
+              </li>
+              <li>
+                <strong>Hum:</strong> try the ground switch on the Countryman.
+              </li>
+              <li>
+                <strong>Distortion from a synth:</strong> turn the synth down before touching the 610.
+              </li>
+            </ul>
+
+            <h3>The two exceptions</h3>
+            <ul>
+              <li>
+                <strong>Stereo:</strong> this chain is mono. To keep the OP-1 in stereo, run it
+                straight into two Apollo line inputs.
+              </li>
+              <li>
+                <strong>A pedal through the 610:</strong> put it before the Countryman. It gets
+                recorded on both channels, so you are committed.
+              </li>
+            </ul>
+          </section>
+
           <section id="recording">
             <h2>Recording</h2>
             <p className={styles.lead}>Capture a sound that already belongs on the record.</p>
 
-            <h3>Primary Signal Path</h3>
+            <h3>Microphone Signal Path</h3>
             <div className={styles.chain}>
               <span className={styles.node}>Microphone</span>
-              <span className={styles.arrow}>→</span>
-              <span className={styles.node}>LA-610 MkII</span>
               <span className={styles.arrow}>→</span>
               <span className={styles.node}>Apollo</span>
               <span className={styles.arrow}>→</span>

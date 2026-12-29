@@ -6,6 +6,7 @@ import styles from "./studio-manual.module.css"
 const navItems: { href: string; label: string }[] = [
   { href: "#quick-reference", label: "Quick Reference" },
   { href: "#session-setup", label: "Session Setup" },
+  { href: "#line-in", label: "Line In" },
   { href: "#recording", label: "Recording" },
   { href: "#gain-staging", label: "Gain Staging" },
   { href: "#mixing", label: "Mixing" },
