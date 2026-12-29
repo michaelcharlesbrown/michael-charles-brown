@@ -17,13 +17,13 @@ export default function StudioManualPage() {
               that should not have to be rediscovered on the next record.
             </p>
             <div className={styles.meta}>
-              <span className={styles.pill}>Version 0.2</span>
-              <span className={styles.pill}>November 2026</span>
+              <span className={styles.pill}>Version 0.3</span>
+              <span className={styles.pill}>December 2026</span>
               <span className={styles.pill}>44.1 kHz / 24-bit</span>
               <span className={styles.pill}>Ableton Live 12 (Live 13 upgrade included)</span>
               <span className={styles.pill}>
-                Last update: Added true peak policy, streaming specs, free plugin kit, and
-                mastering checks from the BADGER album.
+                Last update: Recovered the January drum and bass sessions — phase-coherent
+                recording, silent drum key, sidechain compression, and troubleshooting.
               </span>
             </div>
           </div>
@@ -77,6 +77,16 @@ export default function StudioManualPage() {
                   Fast, bright transients (pick attacks, muted string snaps) cause it.
                 </p>
               </div>
+              <div className={`${styles.card} ${styles.full}`}>
+                <div className={styles.label}>Rock mix · drum and bass lock</div>
+                <div className={styles.value}>1–2 dB of bass ducking</div>
+                <p className={styles.small}>
+                  C DRUMS → EQ Eight → bass Compressor sidechain (Post FX). C is a
+                  silent key, not an audible return. Ratio 2:1, attack 8–15 ms, release
+                  80–150 ms. See <a href="#drums-bass"><strong>Drums &amp; Bass</strong></a>{" "}
+                  for the complete setup and checks.
+                </p>
+              </div>
             </div>
 
             <div className={styles.callout}>
@@ -113,6 +123,7 @@ export default function StudioManualPage() {
                   <li>Group drums, bass, guitars, keys, vocals, and FX.</li>
                   <li>Use VST3 versions where possible.</li>
                   <li>Keep reference tracks outside the mastering path.</li>
+                  <li>In the rock template, reserve Return C (DRUMS) for the silent drum sidechain key, not reverb or parallel drum processing.</li>
                 </ul>
               </div>
             </div>
@@ -277,27 +288,219 @@ export default function StudioManualPage() {
             </ul>
           </section>
 
+          <section id="drums-bass">
+            <h2>Drums &amp; Bass</h2>
+            <p className={styles.lead}>
+              Build a phase-coherent acoustic drum sound and a solid mono bass first.
+              Then use the impact of the drums to make a little space in the bass, without
+              hearing an obvious compression effect or changing the drum tone.
+            </p>
+            <p className={styles.small}>
+              Recovered from the January 3–4, 2026 sessions (Sidechain Setup in Logic and
+              Drum Sound Troubleshooting). The working Ableton project was reopened on
+              December 29, 2026. Its Return C routing and EQ were still present.
+            </p>
+
+            <h3>1. Establish the sound before processing</h3>
+            <div className={styles.grid}>
+              <div className={styles.card}>
+                <div className={styles.label}>Acoustic drums · mono anchor</div>
+                <ul>
+                  <li>Start with the main mono drum anchor (P-170 in the January setup). Get the kit sounding convincing on that mic before adding the others.</li>
+                  <li>Bring in the kick, snare, Royer/tom mic, and other supporting channels one at a time. Check the combined sound in mono, especially the low end.</li>
+                  <li>If the sound becomes thin or flabby as a mic is added, check polarity (Ableton Utility) and timing against the anchor. Compare the relevant transient waveforms and listen to the combined sound.</li>
+                  <li>Test kick-in/out, snare-top/bottom, or overhead polarity where those pairs exist. Do not mechanically align every room or overhead mic: the natural arrival time is part of the kit sound.</li>
+                </ul>
+              </div>
+              <div className={styles.card}>
+                <div className={styles.label}>Electric bass · P-Bass split</div>
+                <div className={styles.chain}>
+                  <span className={styles.node}>Countryman DI split</span>
+                  <span className={styles.arrow}>→</span>
+                  <span className={styles.node}>Clean Apollo DI + LA-610 color</span>
+                  <span className={styles.arrow}>→</span>
+                  <span className={styles.node}>BASS group</span>
+                </div>
+                <ul>
+                  <li>Capture clean and colored paths separately. Align their recorded transients when necessary and test polarity; combine them centered in mono, not as an artificial stereo bass.</li>
+                  <li>Do not mistake louder for better or a polarity flip for complete time alignment. If the normal sum sounds hollow, investigate timing and double monitoring.</li>
+                  <li>Use Utility/clip gain before the faders to balance the complementary tones. Choose the blend by ear.</li>
+                </ul>
+                <p className={styles.small}>
+                  Confirmed in January: after the monitoring issue was fixed, the aligned
+                  blend sounded incredible. The sidechain was added after the bass was already working.
+                </p>
+              </div>
+            </div>
+
+            <div className={`${styles.callout} ${styles.warning}`}>
+              <strong>Check monitoring before chasing phase problems.</strong>
+              <br />
+              When monitoring through Apollo Console, avoid hearing a second delayed copy
+              through Ableton input monitoring. Check the routing and monitor only one
+              path at a time before deciding that a mic or DI needs polarity correction.
+              For recording, roughly -18 dBFS average and -12 to -6 dBFS peaks are useful
+              starting points, not targets to force on every transient.
+            </div>
+
+            <h3>2. Make a dedicated, silent drum key</h3>
+            <div className={styles.grid}>
+              <div className={styles.card}>
+                <div className={styles.label}>Audible drum path</div>
+                <div className={styles.chain}>
+                  <span className={styles.node}>Drum tracks</span>
+                  <span className={styles.arrow}>→</span>
+                  <span className={styles.node}>DRUMS group</span>
+                  <span className={styles.arrow}>→</span>
+                  <span className={styles.node}>Mix / Pre-Master</span>
+                </div>
+                <p className={styles.small}>Keep the normal group routing and drum balance intact.</p>
+              </div>
+              <div className={styles.card}>
+                <div className={styles.label}>Control signal only</div>
+                <div className={styles.chain}>
+                  <span className={styles.node}>Selected drum-track Sends C</span>
+                  <span className={styles.arrow}>→</span>
+                  <span className={styles.node}>C DRUMS · EQ Eight</span>
+                  <span className={styles.arrow}>→</span>
+                  <span className={styles.node}>Bass Compressor detector (Post FX)</span>
+                </div>
+                <p className={styles.small}>No second audible drum signal is added to the mix.</p>
+              </div>
+            </div>
+            <ol>
+              <li>Create Return C, named <strong>DRUMS</strong> (the DRUM KEY). Set its Audio To menu to <strong>Sends Only</strong>.</li>
+              <li>Send the clean mono drum anchor to C. The original design also considered the kick and a little floor tom/Royer when needed. Start with the anchor alone; add other sources only if they improve the detector response. Do not blindly send the whole kit, cymbals, or rooms.</li>
+              <li>Turn off C’s own sends to every audible return. Keep C out of the mix and keep the compressor’s source tap at Post FX (before the return fader). The original setup called for C’s fader at -∞ as an extra safeguard; confirm the detector still receives signal.</li>
+              <li>If changing drum faders should not change the amount of bass ducking, consider a pre-fader Send C. Otherwise, leave the send post-fader and check the key after drum balance changes. The December screenshot shows C set to Post; do not change it without comparing the response.</li>
+              <li>Use only EQ Eight as the key filter. There is no need for a compressor, dynamic EQ, reverb, or other audible processing on C.</li>
+            </ol>
+
+            <h3>3. Filter what the compressor listens to</h3>
+            <div className={styles.grid}>
+              <div className={styles.card}>
+                <div className={styles.label}>EQ Eight · starting points from January</div>
+                <table>
+                  <thead><tr><th scope="col">Filter</th><th scope="col">Purpose</th></tr></thead>
+                  <tbody>
+                    <tr><td>HPF 45–60 Hz</td><td>Reject sub-rumble and excessive low-end bloom.</td></tr>
+                    <tr><td>Optional +2 dB at 80–120 Hz</td><td>Emphasize the physical body of the drum hit if needed.</td></tr>
+                    <tr><td>LPF 5–8 kHz initially</td><td>Reduce cymbal and stick-noise influence; narrow further if the key reacts too much to the rest of the kit.</td></tr>
+                  </tbody>
+                </table>
+                <p className={styles.small}>
+                  These are tuning options, not a fixed EQ preset. The December session
+                  screenshot shows a much narrower curve, with a high-cut band set to
+                  918 Hz. Preserve that project setting as a starting point for that song;
+                  adjust against actual drum hits rather than resetting it to an old suggestion.
+                </p>
+              </div>
+              <div className={styles.card}>
+                <div className={styles.label}>The distinction that matters</div>
+                <p>
+                  EQ on C determines <strong>what triggers compression</strong>, not what
+                  bass frequencies are removed. With a conventional full-band Compressor,
+                  the entire bass signal is briefly attenuated when the selected drum energy
+                  triggers its detector.
+                </p>
+                <p>
+                  Keep the key static and predictable. TDR Nova is excellent for dynamic
+                  tone correction on audible tracks, but a dynamic processor on this key
+                  would add another level-dependent response. If frequency-selective bass
+                  ducking is genuinely needed, that is a separate technique using dynamic
+                  EQ or multiband processing on the bass itself.
+                </p>
+              </div>
+            </div>
+
+            <h3>4. Set up the bass compressor</h3>
+            <div className={styles.grid}>
+              <div className={styles.card}>
+                <div className={styles.label}>Ableton Compressor · BASS group</div>
+                <table>
+                  <thead><tr><th scope="col">Parameter</th><th scope="col">Baseline</th></tr></thead>
+                  <tbody>
+                    <tr><td>External sidechain</td><td>On</td></tr>
+                    <tr><td>Audio From</td><td>C DRUMS</td></tr>
+                    <tr><td>Input tap</td><td>Post FX</td></tr>
+                    <tr><td>Compressor sidechain EQ</td><td>Off / flat (already filtered on C)</td></tr>
+                    <tr><td>Ratio</td><td>2:1</td></tr>
+                    <tr><td>Attack</td><td>8–15 ms</td></tr>
+                    <tr><td>Release</td><td>80–150 ms</td></tr>
+                    <tr><td>Threshold / key level</td><td>By ear, for about 1–2 dB GR on meaningful hits</td></tr>
+                  </tbody>
+                </table>
+                <p className={styles.small}>
+                  Confirmed in January: the gain reduction meter barely dipped, irregularly,
+                  mostly around 1–2 dB. That was the desired, natural rock response.
+                </p>
+              </div>
+              <div className={styles.card}>
+                <div className={styles.label}>What to listen for</div>
+                <ul>
+                  <li>The kick and the bass feel like they lock together rather than compete for impact.</li>
+                  <li>The bass retains weight and sustain between drum hits.</li>
+                  <li>The compressor does not pump in sympathy with hats, crashes, or room wash.</li>
+                  <li>A/B the compressor at matched output level. The effect should be felt as a tighter rhythm section, not heard as a pronounced volume swell.</li>
+                  <li>If it sounds unnatural, reduce key level, raise threshold, narrow the key, or adjust attack/release to the groove before adding more processing.</li>
+                </ul>
+              </div>
+            </div>
+
+            <h3>5. Drum bus treatment is a separate job</h3>
+            <p>
+              If the audible DRUMS group needs cohesion, use gentle bus compression as a
+              starting point: 2:1, 20–30 ms attack, Auto or 100–200 ms release, around 1–2 dB
+              gain reduction. Let the hits breathe. This is not the bass sidechain compressor
+              and it does not belong on Return C.
+            </p>
+            <p>
+              If a supporting mic contributes unwanted low-frequency buildup, try high-pass
+              filters around 60–80 Hz on toms, 80–120 Hz on overheads, or around 150 Hz on
+              room mics. Listen first; preserve the useful fundamentals and body. A phase or
+              monitor-routing problem is not an EQ problem.
+            </p>
+
+            <h3>6. Troubleshooting and reopening a session</h3>
+            <ul className={styles.checklist}>
+              <li>Expand DRUMS and find which individual channels feed Send C; verify the anchor, send amounts, and pre/post setting.</li>
+              <li>C DRUMS is active, Audio To is Sends Only, EQ Eight is static, and C has no onward effects sends.</li>
+              <li>With bass compression bypassed, raising or lowering drum sends to C should not add, subtract, or phase-cancel audible drums. If the sound changes, inspect the routing and duplicate monitor paths.</li>
+              <li>Expand BASS and confirm its compressor is actually using C DRUMS, Post FX. Play the rhythm section and watch the gain reduction; if it stays at zero, inspect the send levels, detector tap, and threshold.</li>
+              <li>Check the drum and bass blends in mono. A phase problem often appears when the second channel is added, even if each soloed channel sounds great.</li>
+              <li>Once it works, save the setup with the Ableton template. Keep the key silent and record any song-specific changes rather than rebuilding the system from memory.</li>
+            </ul>
+            <div className={styles.callout}>
+              <strong>The key is a motion sensor, not a second drum mix.</strong>
+              <br />
+              It detects the chosen drum impact and tells the bass compressor when to
+              make room. It must never be heard directly.
+            </div>
+          </section>
+
           <section id="space">
             <h2>Space</h2>
             <p className={styles.lead}>Think in acoustic environments, not isolated effects.</p>
             <div className={styles.grid}>
               <div className={`${styles.card} ${styles.third}`}>
                 <div className={styles.label}>Return A</div>
-                <div className={styles.value}>Small Room</div>
+                <div className={styles.value}>Reverb</div>
               </div>
               <div className={`${styles.card} ${styles.third}`}>
                 <div className={styles.label}>Return B</div>
-                <div className={styles.value}>Plate</div>
+                <div className={styles.value}>Delay</div>
               </div>
               <div className={`${styles.card} ${styles.third}`}>
-                <div className={styles.label}>Return C</div>
-                <div className={styles.value}>Ambient</div>
-              </div>
-              <div className={`${styles.card} ${styles.third}`}>
-                <div className={styles.label}>Return D</div>
-                <div className={styles.value}>Slapback</div>
+                <div className={styles.label}>Return C · rock template</div>
+                <div className={styles.value}>DRUMS</div>
+                <p className={styles.small}>Silent sidechain key, not a space effect. See Drums &amp; Bass.</p>
               </div>
             </div>
+            <p className={styles.small}>
+              Return map from the reopened December 2026 Ableton project. Small room,
+              plate, ambient reverb, and slapback remain useful shared-effect choices;
+              assign additional returns as needed rather than repurposing the drum key.
+            </p>
             <ul>
               <li>Use a small number of shared returns to make the arrangement feel coherent.</li>
               <li>Use predelay, filtering, and send level to place instruments at different depths.</li>
@@ -514,6 +717,14 @@ export default function StudioManualPage() {
               <summary>TDR Nova</summary>
               <p><strong>Purpose:</strong> dynamic frequency correction.</p>
               <p><strong>Best use:</strong> resonances, harshness, or buildup that appears only at specific moments.</p>
+              <p><strong>Drum-key exception:</strong> keep the C DRUMS detector filter static with EQ Eight. Nova on the audible bass is a separate option for selective frequency control, not the original full-band ducking recipe.</p>
+            </details>
+
+            <details>
+              <summary>EQ Eight &amp; Ableton Compressor · drum/bass key</summary>
+              <p><strong>Purpose:</strong> use the filtered drum impact to trigger gentle bass gain reduction.</p>
+              <p><strong>Baseline:</strong> C DRUMS, Sends Only, EQ Eight static, Compressor on BASS with external C DRUMS Post FX input, 2:1, 8–15 ms attack, 80–150 ms release, 1–2 dB gain reduction.</p>
+              <p>See <a href="#drums-bass"><strong>Drums &amp; Bass</strong></a> for routing, filter tuning, and the silence test.</p>
             </details>
 
             <details>
@@ -567,6 +778,8 @@ export default function StudioManualPage() {
                   <li>Static balance feels finished</li>
                   <li>Automation complete</li>
                   <li>Low end translates</li>
+                  <li>Drum and bass channels sound coherent in mono; no duplicated monitor paths</li>
+                  <li>If used, C DRUMS is inaudible and triggers only subtle bass ducking</li>
                   <li>References checked at matched level</li>
                   <li>Pre-Master peaks around -6 dBFS</li>
                 </ul>
@@ -613,6 +826,7 @@ export default function StudioManualPage() {
               <li>Whether ATR-102 remains part of the final album chain.</li>
               <li>Final reference-track list.</li>
               <li>Exact album-wide low-end standard.</li>
+              <li>Verify the current Ableton project’s exact C send sources/levels, low-cut value, and BASS compressor settings against the recovered January baseline before treating this song’s settings as a universal template.</li>
               <li>
                 Whether every track shares one mastering chain or requires song-specific
                 variations. <strong>Resolved:</strong> one shared mastering chain.

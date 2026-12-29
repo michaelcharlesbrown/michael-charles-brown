@@ -9,6 +9,7 @@ const navItems: { href: string; label: string }[] = [
   { href: "#recording", label: "Recording" },
   { href: "#gain-staging", label: "Gain Staging" },
   { href: "#mixing", label: "Mixing" },
+  { href: "#drums-bass", label: "Drums & Bass" },
   { href: "#space", label: "Space" },
   { href: "#mastering", label: "Mastering" },
   { href: "#streaming-specs", label: "Streaming Specs" },
