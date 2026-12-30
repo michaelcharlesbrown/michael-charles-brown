@@ -40,6 +40,33 @@ function Chain({ nodes }: { nodes: string[] }) {
   )
 }
 
+function Link({ href, children }: { href: string; children: string }) {
+  return (
+    <a href={href} target="_blank" rel="noopener noreferrer" className={styles.link}>
+      {children}
+    </a>
+  )
+}
+
+type Tool = { name: string; href: string; note: string; favorite?: boolean; open?: boolean }
+
+function Tools({ items }: { items: Tool[] }) {
+  return (
+    <ul className={styles.tools}>
+      {items.map((tool) => (
+        <li key={tool.name}>
+          <div className={styles.toolName}>
+            <Link href={tool.href}>{tool.name}</Link>
+            {tool.favorite && <span className={styles.star} aria-label="in regular use"> ★</span>}
+            {tool.open && <span className={styles.tag}>open source</span>}
+          </div>
+          <div className={styles.toolNote}>{tool.note}</div>
+        </li>
+      ))}
+    </ul>
+  )
+}
+
 function Table({ head, rows }: { head: string[]; rows: string[][] }) {
   return (
     <table>
@@ -70,12 +97,12 @@ export default function StudioManualPage() {
               actually happens: set up, record, make space, mix, master, pack it away.
             </p>
             <div className={styles.meta}>
-              <span className={styles.pill}>Version 0.5</span>
+              <span className={styles.pill}>Version 0.6</span>
               <span className={styles.pill}>December 2026</span>
               <span className={styles.pill}>44.1 kHz / 24-bit</span>
               <span className={styles.pill}>Ableton Live 12 (Live 13 upgrade included)</span>
               <span className={styles.pill}>
-                Last update: Reorganized to follow a song from start to finish.
+                Last update: The two guitar breakthroughs, and a bigger free plugin list.
               </span>
             </div>
           </div>
@@ -92,8 +119,12 @@ export default function StudioManualPage() {
             </div>
             <ul>
               <li>
-                <strong>What it sounds like:</strong> crackly, overloaded, or hollow, even though the
-                input levels look fine. It ruined the guitar sound for years.
+                <strong>What it sounds like:</strong> crackly, overloaded, or hollow, even though
+                every input looks fine. The two copies add up and overload the Apollo’s output.
+              </li>
+              <li>
+                <strong>How to catch it:</strong> watch the Apollo’s monitor meters. They read before
+                the volume knob, so turning down hides the overload without fixing it.
               </li>
               <li>
                 <strong>Muting is safe.</strong> It only changes what you hear. The signal still
@@ -315,10 +346,11 @@ export default function StudioManualPage() {
                 </tr>
               </tbody>
             </table>
-            <p>
-              What finally made it click: the humbuckers were hitting the front end too hard.
-              Gain all the way down, plus the pad, plus 500 ohm, fixed it.
-            </p>
+            <div className={styles.callout}>
+              <strong>The breakthrough.</strong> The humbuckers were overloading the front end before
+              anything reached Ableton, and nothing later can undo that. The pad, gain at -10, and
+              500 ohm fixed it. Everything else builds on this.
+            </div>
 
             <h3>LA-610 settings: bass</h3>
             <p>Pedals off, EQ flat, no compression.</p>
@@ -359,6 +391,20 @@ export default function StudioManualPage() {
               <li>Record, with the compressor in.</li>
             </ol>
 
+            <h3>Amps for channel 2</h3>
+            <p>
+              The free TONE3000 plugin plays captures of real amps, silently. Three to try first, picked from research and not tested here yet:
+            </p>
+            <ul>
+              <li><Link href="https://www.tone3000.com/tones/princeton-reverb-1970s-24524">1970s Fender Princeton Reverb</Link>: warm, just starting to break up</li>
+              <li><Link href="https://www.tone3000.com/tones/mojotone-5f1-style-champ-70819">Mojotone Tweed Champ</Link>: small amp, cranked</li>
+              <li><Link href="https://www.tone3000.com/tones/tweed-deluxe-5e3-full-rig-93424">Tweed Deluxe</Link>: loose vintage rock</li>
+            </ul>
+            <p>
+              “Full rig” means the speaker and mic are already in there, so do not add a cabinet. Amp
+              too dirty? Turn down the plugin’s input, not the 610.
+            </p>
+
             <h3>In Ableton</h3>
             <p>
               Build it once as a track group called One Chain, with two mono tracks: 610 (input 1)
@@ -388,8 +434,13 @@ export default function StudioManualPage() {
               </li>
             </ul>
 
-            <h3>The two exceptions</h3>
+            <h3>The exceptions</h3>
             <ul>
+              <li>
+                <strong>The Supro:</strong> for crunchy leads. Its line out goes straight to the
+                Apollo, so it is silent too. It always has some grit, so use the 610 when you want
+                none. Never run it without its speaker connected.
+              </li>
               <li>
                 <strong>Stereo:</strong> this chain is mono. To keep the OP-1 in stereo, run it
                 straight into two Apollo line inputs.
@@ -439,7 +490,7 @@ export default function StudioManualPage() {
                 rows={[
                   ["Interfaces", "UA Apollo x8p, with Apollo Twin Duo via ADAT for extra channels"],
                   ["Monitoring", "Focal Alpha Twin Evo, Sub One"],
-                  ["Outboard", "Universal Audio LA-610 MkII, Countryman DI"],
+                  ["Outboard", "Universal Audio LA-610 MkII, Countryman DI, Supro ’64 Reverb"],
                   ["Instruments", "Yamaha upright, Rhodes, P-Bass, Moog Mother-32, Korg MS-20, OP-1 Field"],
                   ["Tape", "Tascam 388"],
                 ]}
@@ -834,36 +885,70 @@ export default function StudioManualPage() {
 
           <section id="resources">
             <h2>Resources</h2>
-            <p className={styles.lead}>A running list. Try the free one first.</p>
+            <p className={styles.lead}>
+              The best free plugins out there. No demos, nothing that expires.
+            </p>
+            <p className={styles.small}>
+              ★ in regular use here. The rest are picks to try. Checked December 2026.
+            </p>
 
-            <h3>Free</h3>
-            <Table
-              head={["Plugin", "What it is for"]}
-              rows={[
-                ["TDR Nova", "EQ that only cuts when the problem shows up. The first one to reach for."],
-                ["TDR Kotelnikov", "Invisible compressor for a group or the master. Go easy."],
-                ["TDR SlickEQ", "Broad, musical tone moves."],
-                ["Voxengo SPAN", "See the low-mid pileup, and compare with a reference."],
-                ["Youlean Loudness Meter", "Loudness and true peak."],
-                ["Klanghelm DC1A", "Two-knob compressor with character."],
-                ["Valhalla Supermassive", "Enormous reverbs and delays. A natural for Return A."],
+            <h3>Guitar amps and pedals</h3>
+            <Tools
+              items={[
+                { name: "TONE3000", href: "https://www.tone3000.com/plugin", note: "Real amps and pedals, captured. A huge free library, built on the open source Neural Amp Modeler." },
+                { name: "Chow Centaur", href: "https://chowdsp.com/products.html", note: "Klon-style overdrive. Put it before the amp.", open: true },
               ]}
             />
 
-            <h3>Free and open source</h3>
-            <Table
-              head={["Plugin", "What it is for"]}
-              rows={[
-                ["Neural Amp Modeler", "Real amps and pedals, captured. Loads the free TONE3000 library. Made for Channel 2."],
-                ["Airwindows Consolidated", "Hundreds of small, odd, great-sounding tools in one plugin. Tape, console, saturation."],
-                ["Chow Tape Model", "Reel-to-reel tape, from subtle to wrecked."],
-                ["Surge XT", "Deep synth that covers almost everything."],
-                ["OB-Xf", "Big, warm Oberheim-style pads and brass."],
-                ["Dexed", "Yamaha DX7. Loads the original patches."],
+            <h3>Reverb and echo</h3>
+            <Tools
+              items={[
+                { name: "Valhalla Supermassive", href: "https://valhalladsp.com/shop/reverb/valhalla-supermassive/", note: "Enormous reverbs and delays. Nothing else free comes close.", favorite: true },
+                { name: "Valhalla Freq Echo", href: "https://valhalladsp.com/shop/delay/valhalla-freq-echo/", note: "Dubby analog-style echo that drifts out of tune." },
+                { name: "VREV-666", href: "https://www.pluginboutique.com/products/13534-VREV-666-Free-Spring-Reverb", note: "1960s spring reverb, first built for the BBC. Great on guitar." },
+                { name: "Tape Echo 2", href: "https://duskaudio.com/plugins/tape-echo-2/", note: "Space Echo-style tape delay with a spring. New, and built with AI help.", open: true },
               ]}
             />
 
-            <h3>Paid, the industry standards</h3>
+            <h3>EQ and compression</h3>
+            <Tools
+              items={[
+                { name: "TDR Nova", href: "https://www.tokyodawn.net/tdr-nova/", note: "EQ that only cuts when the problem shows up. The first one to get.", favorite: true },
+                { name: "TDR SlickEQ", href: "https://www.tokyodawn.net/tdr-vos-slickeq/", note: "Broad, musical tone moves." },
+                { name: "TDR Kotelnikov", href: "https://www.tokyodawn.net/tdr-kotelnikov/", note: "Invisible compressor for a group or the master. Go easy." },
+                { name: "Klanghelm DC1A", href: "https://klanghelm.com/", note: "Two knobs, lots of character." },
+                { name: "Klanghelm MJUC jr.", href: "https://klanghelm.com/MJUC", note: "Slow, warm tube-style compressor." },
+              ]}
+            />
+
+            <h3>Tape, color, and movement</h3>
+            <Tools
+              items={[
+                { name: "Chow Tape Model", href: "https://chowdsp.com/products.html", note: "Reel-to-reel tape, from subtle to wrecked.", open: true },
+                { name: "Airwindows Consolidated", href: "https://airwindows.com/", note: "Hundreds of small, odd, great-sounding tools in one plugin.", open: true },
+                { name: "TAL-Chorus-LX", href: "https://tal-software.com/products/tal-chorus-lx", note: "The Juno-60 chorus. Lovely on guitar, Rhodes, and synths." },
+              ]}
+            />
+
+            <h3>Synths</h3>
+            <Tools
+              items={[
+                { name: "Surge XT", href: "https://surge-synthesizer.github.io", note: "Deep synth that covers almost everything.", favorite: true, open: true },
+                { name: "VCV Rack 2", href: "https://vcvrack.com/Rack", note: "A whole modular rig on screen. The free version runs on its own, not as a plugin.", favorite: true, open: true },
+                { name: "OB-Xf", href: "https://surge-synth-team.org", note: "Big, warm Oberheim-style pads and brass.", open: true },
+                { name: "Dexed", href: "https://asb2m10.github.io/dexed/", note: "Yamaha DX7. Loads the original patches.", open: true },
+              ]}
+            />
+
+            <h3>Meters</h3>
+            <Tools
+              items={[
+                { name: "Youlean Loudness Meter", href: "https://youlean.co/youlean-loudness-meter/", note: "Loudness and true peak for mastering.", favorite: true },
+                { name: "Voxengo SPAN", href: "https://www.voxengo.com/product/span", note: "See the low-mid pileup, and compare with a reference." },
+              ]}
+            />
+
+            <h3>If you ever want to pay</h3>
             <p className={styles.small}>Prices are from December 2026 where listed. Most go on sale.</p>
             <Table
               head={["Plugin", "Why people buy it", "Free first"]}

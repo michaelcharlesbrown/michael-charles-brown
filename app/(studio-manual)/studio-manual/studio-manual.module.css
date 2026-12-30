@@ -340,6 +340,58 @@
   gap: 10px;
 }
 
+/* ── Links and the plugin list ───────────────────────────── */
+
+.shell .link {
+  text-decoration: underline;
+  text-decoration-color: var(--sm-accent);
+  text-underline-offset: 4px;
+}
+
+.shell .link:hover {
+  color: var(--sm-accent);
+}
+
+.content .tools {
+  list-style: none;
+  padding-left: 0;
+  margin: 14px 0 20px;
+}
+
+.content .tools li {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 4px 20px;
+  margin: 0;
+  padding: 13px 10px;
+  border-bottom: 1px solid var(--sm-line);
+}
+
+.toolNote {
+  color: var(--sm-muted);
+}
+
+.star {
+  color: var(--sm-accent);
+}
+
+.tag {
+  display: inline-block;
+  margin-left: 10px;
+  padding: 1px 8px;
+  border: 1px solid var(--sm-line);
+  border-radius: 999px;
+  color: var(--sm-muted);
+  font-size: 0.72rem;
+  white-space: nowrap;
+}
+
+@media (max-width: 700px) {
+  .content .tools li {
+    grid-template-columns: 1fr;
+  }
+}
+
 /* ── Small diagrams ──────────────────────────────────────── */
 
 .shape {
