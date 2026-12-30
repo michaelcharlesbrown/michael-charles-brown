@@ -97,12 +97,12 @@ export default function StudioManualPage() {
               actually happens: set up, record, make space, mix, master, pack it away.
             </p>
             <div className={styles.meta}>
-              <span className={styles.pill}>Version 0.6</span>
+              <span className={styles.pill}>Version 0.7</span>
               <span className={styles.pill}>December 2026</span>
               <span className={styles.pill}>44.1 kHz / 24-bit</span>
               <span className={styles.pill}>Ableton Live 12 (Live 13 upgrade included)</span>
               <span className={styles.pill}>
-                Last update: The two guitar breakthroughs, and a bigger free plugin list.
+                Last update: The drum trigger explained properly, reverb returns, templates, and the KM184 pair.
               </span>
             </div>
           </div>
@@ -167,14 +167,23 @@ export default function StudioManualPage() {
               ]}
             />
             <ul>
-              <li>
-                Save it with File, Save Live Set as Template, <strong>before</strong> recording a
-                note. Then open it once from Templates and test that copy.
-              </li>
+              <li>All sends down and all track delays at 0. Every song starts dry and lined up.</li>
+              <li>Extra plugins are loaded but switched off, so nothing plays late.</li>
               <li>Pulled the same thing into three songs? Add it to the template.</li>
               <li>Keep deleting the same thing? Take it out.</li>
               <li>Three to build: full band, guitar in the box, Booming Dunes.</li>
             </ul>
+            <p>To make one from a set you have been testing:</p>
+            <ol>
+              <li>Save the set as its own project first, so test takes land in one folder.</li>
+              <li>Record, listen back, and tweak until it sounds right.</li>
+              <li>Delete every audio clip, in both Session and Arrangement view.</li>
+              <li>File, Save Live Set as Template.</li>
+              <li>
+                Open it from Templates and check it. Then the test folder can go, unless a
+                sampler in the template uses something you recorded in it.
+              </li>
+            </ol>
 
             <h3>Track groups</h3>
             <p>
@@ -219,6 +228,7 @@ export default function StudioManualPage() {
               <li>Name tracks as you make them. Color by instrument family.</li>
               <li>Reference tracks skip the mastering chain.</li>
               <li>Use VST3 versions when there is a choice.</li>
+              <li>Lost the browser on the left? Cmd+Option+B.</li>
             </ul>
           </section>
 
@@ -460,7 +470,7 @@ export default function StudioManualPage() {
             <Table
               head={["Mic", "For", "Remember"]}
               rows={[
-                ["KM184 pair", "Steel string, percussion", "Always up. The only true stereo pair."],
+                ["KM184 pair", "Steel string, percussion", "Always up. Apollo 3 and 4, same gain on both. See below."],
                 ["Sphere L22", "Vocals", "Apollo 7 and 8, same gain on both. See below."],
                 ["TLM-102", "Vocals", "Was sounding harsh through the LA-610."],
                 ["Royer R-10", "Toms", "Boomy up close. Back it off."],
@@ -468,6 +478,15 @@ export default function StudioManualPage() {
                 ["Kick mic, SM57 snare", "Drums", "Tascam 388 preamps. More forgiving headroom."],
               ]}
             />
+
+            <h3>The KM184 pair</h3>
+            <ul>
+              <li>One stereo track, input 3/4, pan in the center. Left and right are already baked in.</li>
+              <li>Before a real take, put Utility on it and hit Mono. If the guitar goes thin or hollow, move one mic a few inches.</li>
+              <li>In a full band, bring Utility’s Width down so the guitar does not take over.</li>
+              <li>Two strummed parts, one on each side? Use one mic from each take.</li>
+              <li>With Console muted, Monitor has to be on Auto to hear these mics in the headphones.</li>
+            </ul>
 
             <h3>The Sphere</h3>
             <ul>
@@ -616,20 +635,24 @@ export default function StudioManualPage() {
 
             <h3>5. Make room in the bass</h3>
             <p>
-              Kick and bass fight over the same low end. So every time the drums hit, the bass dips
-              1 to 2 dB for a split second. The drums punch through without getting louder. Use it
-              when the drums vanish as soon as the bass comes in. If they already sit well, skip it.
+              It is a normal sidechain, with one twist. Usually only the kick ducks the bass. Here
+              the toms matter just as much, so you mix your own trigger: some kick, some tom, a
+              little snare. The bass makes room for whichever hits carry the song.
+            </p>
+            <p>
+              <strong>When you need it:</strong> a drum sounds big alone and shrinks when the bass
+              comes in. Mute the bass. If the drum gets big again, this is the fix. If not, skip it.
             </p>
             <DuckDiagram />
             <Chain nodes={["Drum tracks, Send E", "Return E: EQ Eight", "Compressor on the bass group"]} />
             <div className={styles.callout}>
               <strong>You never hear Return E.</strong> It is a motion sensor. It only tells the bass
-              when to duck.
+              when to duck. The drums you hear still go to the drum group, untouched.
             </div>
             <ol>
               <li>Name Return E “Drum Trigger” and set its Audio To to Sends Only.</li>
-              <li>Send it one main drum mic. Add kick or toms only if it misses hits.</li>
-              <li>Put EQ Eight on it, so cymbals do not set it off.</li>
+              <li>Turn up Send E on the drums that matter. Kick and toms high, overhead low. More send means that drum pushes the bass harder.</li>
+              <li>Put EQ Eight on Return E, so it reacts to the thump and ignores cymbals and rumble.</li>
               <li>On the bass group, add Ableton’s Compressor. Turn on Sidechain, choose Return E, Post FX.</li>
               <li>Lower the threshold until the needle dips 1 to 2 dB on real hits.</li>
             </ol>
@@ -644,6 +667,27 @@ export default function StudioManualPage() {
                 ["Gain reduction", "1 to 2 dB"],
               ]}
             />
+            <details>
+              <summary>More surgical: duck one frequency with TDR Nova</summary>
+              <p>
+                Same trigger, same bass group. The Compressor dips the whole bass. Nova dips only
+                the low note that clashes. Try it when the bass sounds smaller on every hit.
+              </p>
+              <ol>
+                <li>Solo the kick or tom and find its biggest low hump in EQ Eight. That is your frequency, say 80 Hz.</li>
+                <li>Put Nova on the bass group. Open the sidechain section in its title bar and choose Return E, Post FX.</li>
+                <li>In Nova, switch Int SC to external.</li>
+                <li>Set one band to that frequency, turn on its Threshold, and lower it until the band dips about 2 dB.</li>
+              </ol>
+              <p>Running both? Nova first, then the Compressor, and go lighter on each.</p>
+            </details>
+            <details>
+              <summary>Ducking other things</summary>
+              <p>
+                Anything can listen to Return E: a thick Rhodes, a synth pad, the huge reverb. Start
+                with the bass and only add another if the drums are still getting lost.
+              </p>
+            </details>
             <details>
               <summary>If it is not working</summary>
               <ul>
@@ -691,7 +735,8 @@ export default function StudioManualPage() {
 
             <div className={styles.callout}>
               <strong>EQ every return.</strong> This is the one that matters most. Reverb on low mids
-              is where the mud comes from.
+              is where the mud comes from. EQ goes first, then the reverb. Set the low cut with the
+              whole song playing, because it will sound too thin in solo.
             </div>
 
             <h3>Starting points</h3>
@@ -709,6 +754,34 @@ export default function StudioManualPage() {
               The Abbey Road trick is the same idea, pushed further: cut everything below 600 Hz and
               above 10 kHz. Want a plate? Try 1.5 to 2.5 seconds on B with a 20 to 40 ms gap.
             </p>
+
+            <h3>What goes on each one</h3>
+            <p>Use the reverbs you already know. Just give each one a single job.</p>
+            <ul>
+              <li>
+                <strong>A Huge:</strong> EQ Eight, Ableton Delay, Valhalla Supermassive. The Delay is
+                only the gap, since Supermassive has none: Sync off, 80 ms, no feedback, 100% wet.
+                Start on Gemini or Centaurus.
+              </li>
+              <li><strong>B Small:</strong> EQ Eight, then a small room in Hybrid Reverb, or a plate.</li>
+              <li><strong>C Slap:</strong> EQ Eight, then Echo. Recipe below.</li>
+              <li><strong>D Delay:</strong> EQ Eight, then Echo. Sync on, Ping Pong, dotted eighth, feedback around 35%.</li>
+            </ul>
+
+            <h3>The slap</h3>
+            <p>All one device, Ableton’s Echo.</p>
+            <Table
+              head={["Echo", "Starting point"]}
+              rows={[
+                ["Time", "Sync off, left and right linked, 110 ms. Nearer 80 is rockabilly, nearer 140 is Lennon."],
+                ["Feedback", "0 to 10%"],
+                ["Input", "D button on, pushed until it gets gritty"],
+                ["Wobble", "A touch, for old tape"],
+                ["Reverb", "15 to 20%, short"],
+                ["Dry/Wet", "100%"],
+              ]}
+            />
+            <p>Want it trashier? Saturator after it.</p>
 
             <h3>Tricks</h3>
             <ul>
