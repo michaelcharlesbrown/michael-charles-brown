@@ -4,19 +4,16 @@ import { useEffect, useState } from "react"
 import styles from "./studio-manual.module.css"
 
 const navItems: { href: string; label: string }[] = [
-  { href: "#quick-reference", label: "Quick Reference" },
   { href: "#session-setup", label: "Session Setup" },
   { href: "#line-in", label: "Line In" },
-  { href: "#recording", label: "Recording" },
+  { href: "#microphones", label: "Microphones" },
   { href: "#gain-staging", label: "Gain Staging" },
-  { href: "#mixing", label: "Mixing" },
-  { href: "#drums-bass", label: "Drums & Bass" },
+  { href: "#drums", label: "Drums" },
   { href: "#space", label: "Space" },
+  { href: "#mixing", label: "Mixing" },
   { href: "#mastering", label: "Mastering" },
-  { href: "#streaming-specs", label: "Streaming Specs" },
-  { href: "#export", label: "Export" },
-  { href: "#plugin-notes", label: "Plugin Notes" },
-  { href: "#checklists", label: "Checklists" },
+  { href: "#export", label: "Export & Archive" },
+  { href: "#resources", label: "Resources" },
   { href: "#open-questions", label: "Open Questions" },
 ]
 

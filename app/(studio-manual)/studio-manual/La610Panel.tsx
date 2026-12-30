@@ -54,13 +54,13 @@ function Knob({
   active?: string
   readout?: string
 }) {
-  const from = at(cx, cy, r * 0.25, angle ?? 0)
-  const to = at(cx, cy, r - 3, angle ?? 0)
+  const from = at(cx, cy, r * 0.3, angle ?? 0)
+  const to = at(cx, cy, r - 1, angle ?? 0)
   return (
     <g>
       <text x={cx} y={titleY} className={styles.panelTitle}>{title}</text>
       {ticks.map((t) => {
-        const p = at(cx, cy, r + (r > 30 ? 15 : 20), t.angle)
+        const p = at(cx, cy, r + (r > 30 ? 16 : 21), t.angle)
         return (
           <text
             key={t.label}
@@ -72,7 +72,13 @@ function Knob({
           </text>
         )
       })}
+      {r > 30 && ticks.map((t) => {
+        const a = at(cx, cy, r + 3, t.angle)
+        const b = at(cx, cy, r + 6, t.angle)
+        return <line key={t.label} x1={a.x} y1={a.y} x2={b.x} y2={b.y} className={styles.panelNotch} />
+      })}
       <circle cx={cx} cy={cy} r={r} className={angle === undefined ? styles.panelUnset : styles.panelKnob} />
+      {angle !== undefined && <circle cx={cx} cy={cy} r={r * 0.76} className={styles.panelCap} />}
       {angle !== undefined && (
         <line x1={from.x} y1={from.y} x2={to.x} y2={to.y} className={styles.panelPointer} />
       )}

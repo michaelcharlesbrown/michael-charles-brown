@@ -1,4 +1,5 @@
 import styles from "./studio-manual.module.css"
+import { DuckDiagram, SpaceShape } from "./Diagrams"
 import La610Panel, { type La610Settings } from "./La610Panel"
 import StudioNav from "./StudioNav"
 
@@ -15,6 +16,41 @@ const guitar: La610Settings = {
   compGain: 6.5,
 }
 
+/* Only what is known so far. Fill in the rest as it gets dialed in. */
+const bass: La610Settings = {
+  highGain: "0",
+  lowGain: "0",
+  peakReduction: 0,
+}
+
+function Chain({ nodes }: { nodes: string[] }) {
+  return (
+    <div className={styles.chain}>
+      {nodes.map((node, i) => (
+        <span key={node} className={styles.step}>
+          {i > 0 && <span className={styles.arrow}>→</span>}
+          <span className={styles.node}>{node}</span>
+        </span>
+      ))}
+    </div>
+  )
+}
+
+function Table({ head, rows }: { head: string[]; rows: string[][] }) {
+  return (
+    <table>
+      <thead>
+        <tr>{head.map((cell) => <th key={cell} scope="col">{cell}</th>)}</tr>
+      </thead>
+      <tbody>
+        {rows.map((row) => (
+          <tr key={row[0]}>{row.map((cell, i) => <td key={head[i]}>{cell}</td>)}</tr>
+        ))}
+      </tbody>
+    </table>
+  )
+}
+
 export default function StudioManualPage() {
   return (
     <div className={styles.shell}>
@@ -23,123 +59,113 @@ export default function StudioManualPage() {
       <main className={styles.main}>
         <header className={styles.hero}>
           <div className={styles.heroInner}>
-            <div className={styles.eyebrow}>Personal working document · Phase 1</div>
+            <div className={styles.eyebrow}>Personal working document</div>
             <h1>Studio Manual</h1>
             <p className={styles.dek}>
-              A practical reference for recording, mixing, mastering, and delivery.
-              Built to preserve exact settings, repeatable workflows, and decisions
-              that should not have to be rediscovered on the next record.
+              The settings, routing, and fixes that are easy to forget. In the order a song
+              actually happens: set up, record, make space, mix, master, pack it away.
             </p>
             <div className={styles.meta}>
-              <span className={styles.pill}>Version 0.4</span>
+              <span className={styles.pill}>Version 0.5</span>
               <span className={styles.pill}>December 2026</span>
               <span className={styles.pill}>44.1 kHz / 24-bit</span>
               <span className={styles.pill}>Ableton Live 12 (Live 13 upgrade included)</span>
               <span className={styles.pill}>
-                Last update: Line In. One chain through the LA-610 for every instrument that
-                plugs in.
+                Last update: Reorganized to follow a song from start to finish.
               </span>
             </div>
           </div>
         </header>
 
         <div className={styles.content}>
-          <section id="quick-reference">
-            <h2>Quick Reference</h2>
-            <p className={styles.lead}>The numbers and decisions most likely to be forgotten.</p>
-            <div className={styles.grid}>
-              <div className={`${styles.card} ${styles.third}`}>
-                <div className={styles.label}>Pre-master peak</div>
-                <div className={styles.value}>≈ -6 dBFS</div>
-                <div className={styles.small}>
-                  Healthy target before mastering. Not a magic number (workflow habit, see
-                  Gain Staging).
-                </div>
-              </div>
-              <div className={`${styles.card} ${styles.third}`}>
-                <div className={styles.label}>Limiter</div>
-                <div className={styles.value}>-1.0 dBTP</div>
-                <div className={styles.small}>
-                  Ableton Limiter (Live 12.1+), True Peak mode, lookahead 6 ms.
-                </div>
-              </div>
-              <div className={`${styles.card} ${styles.third}`}>
-                <div className={styles.label}>Limiter release</div>
-                <div className={styles.value}>Auto</div>
-                <div className={styles.small}>Starting point unless the material clearly asks otherwise.</div>
-              </div>
-              <div className={`${styles.card} ${styles.third}`}>
-                <div className={styles.label}>Gain reduction</div>
-                <div className={styles.value}>2–4 dB</div>
-                <div className={styles.small}>At the loudest passages, not continuously.</div>
-              </div>
-              <div className={`${styles.card} ${styles.third}`}>
-                <div className={styles.label}>Session format</div>
-                <div className={styles.value}>44.1 kHz / 24-bit</div>
-                <div className={styles.small}>Album production standard.</div>
-              </div>
-              <div className={`${styles.card} ${styles.third}`}>
-                <div className={styles.label}>Metering</div>
-                <div className={styles.value}>Youlean</div>
-                <div className={styles.small}>Integrated LUFS, short-term LUFS, true peak, loudness range.</div>
-              </div>
-              <div className={`${styles.card} ${styles.full}`}>
-                <div className={styles.label}>True peak</div>
-                <p>
-                  How high the actual waveform goes when a converter or MP3/AAC encoder
-                  rebuilds it from the samples. It can exceed the highest sample value.
-                  Fast, bright transients (pick attacks, muted string snaps) cause it.
-                </p>
-              </div>
-              <div className={`${styles.card} ${styles.full}`}>
-                <div className={styles.label}>Rock mix · drum and bass lock</div>
-                <div className={styles.value}>1–2 dB of bass ducking</div>
-                <p className={styles.small}>
-                  C DRUMS → EQ Eight → bass Compressor sidechain (Post FX). C is a
-                  silent key, not an audible return. Ratio 2:1, attack 8–15 ms, release
-                  80–150 ms. See <a href="#drums-bass"><strong>Drums &amp; Bass</strong></a>{" "}
-                  for the complete setup and checks.
-                </p>
-              </div>
-            </div>
-
-            <div className={styles.callout}>
-              <strong>Headroom creates clarity. The limiter creates loudness.</strong>
-              <br />
-              These are separate jobs.
-            </div>
-          </section>
-
           <section id="session-setup">
             <h2>Session Setup</h2>
-            <div className={styles.grid}>
-              <div className={styles.card}>
-                <div className={styles.label}>Routing</div>
-                <div className={styles.chain}>
-                  <span className={styles.node}>Tracks</span>
-                  <span className={styles.arrow}>→</span>
-                  <span className={styles.node}>Instrument Groups</span>
-                  <span className={styles.arrow}>→</span>
-                  <span className={styles.node}>Pre-Master</span>
-                  <span className={styles.arrow}>→</span>
-                  <span className={styles.node}>Master</span>
-                </div>
-                <p className={styles.small}>
-                  Mastering processing should sit after the Pre-Master. Lower the
-                  complete mix before the mastering chain when more headroom is required.
-                </p>
-              </div>
-              <div className={styles.card}>
-                <div className={styles.label}>Organization</div>
-                <ul>
-                  <li>Use consistent track names.</li>
-                  <li>Color-code by instrument family.</li>
-                  <li>Group drums, bass, guitars, keys, vocals, and FX.</li>
-                  <li>Use VST3 versions where possible.</li>
-                  <li>Keep reference tracks outside the mastering path.</li>
-                  <li>In the rock template, reserve Return C (DRUMS) for the silent drum sidechain key, not reverb or parallel drum processing.</li>
-                </ul>
-              </div>
+            <p className={styles.lead}>Everything ready before the idea shows up.</p>
+
+            <h3>Starting a song</h3>
+            <ol>
+              <li>Open the template from Templates in Ableton’s browser.</li>
+              <li>
+                Save it right away with a real name, in its own folder. Never inside another
+                song’s Project folder.
+              </li>
+              <li>Drag in the track groups you need.</li>
+              <li>Record.</li>
+            </ol>
+
+            <h3>The template</h3>
+            <p>
+              A starting room, not a finished one. It holds only what every song uses: the
+              returns, the Pre-Master, the master chain, and One Chain.
+            </p>
+            <Table
+              head={["Return", "What it is"]}
+              rows={[
+                ["A", "Huge reverb"],
+                ["B", "Small reverb"],
+                ["C", "Slap"],
+                ["D", "Delay"],
+                ["E", "Drum trigger, silent"],
+              ]}
+            />
+            <ul>
+              <li>
+                Save it with File, Save Live Set as Template, <strong>before</strong> recording a
+                note. Then open it once from Templates and test that copy.
+              </li>
+              <li>Pulled the same thing into three songs? Add it to the template.</li>
+              <li>Keep deleting the same thing? Take it out.</li>
+              <li>Three to build: full band, guitar in the box, Booming Dunes.</li>
+            </ul>
+
+            <h3>Track groups</h3>
+            <p>
+              A whole instrument, saved and ready to drag into any song: tracks, plugins,
+              routing, and all.
+            </p>
+            <ol>
+              <li>Select the tracks and press Cmd+G.</li>
+              <li>In a copy of the set, delete the audio so only the setup is left.</li>
+              <li>Drag the group’s title bar into a Track Groups folder in the User Library.</li>
+              <li>Drag it from there into any set. Each copy is independent.</li>
+            </ol>
+            <div className={`${styles.callout} ${styles.warning}`}>
+              <strong>What does not come along:</strong> the effects on your returns, the master
+              chain, and Apollo Console settings. Check the track inputs too.
+            </div>
+
+            <h3>The sandbox</h3>
+            <p>
+              Want to try something reckless? Save a copy with Sandbox in the name and wreck
+              that one. If something good comes out, drag it into the real song.
+            </p>
+
+            <h3>Folders</h3>
+            <Table
+              head={["Folder", "What goes in it"]}
+              rows={[
+                ["Project", "The Ableton set and its own files"],
+                ["Source", "Anything that came from outside: samples, voice memos, video"],
+                ["Exports", "Rough mixes and works in progress"],
+                ["Final", "Approved masters only"],
+              ]}
+            />
+            <p>
+              One habit prevents most missing files: a file goes into Source <strong>before</strong>{" "}
+              it goes into Ableton.
+            </p>
+
+            <h3>Routing</h3>
+            <Chain nodes={["Tracks", "Instrument groups", "Pre-Master", "Master"]} />
+            <ul>
+              <li>Name tracks as you make them. Color by instrument family.</li>
+              <li>Reference tracks skip the mastering chain.</li>
+              <li>Use VST3 versions when there is a choice.</li>
+            </ul>
+            <div className={styles.callout}>
+              <strong>Hear yourself once.</strong> Monitor through Apollo Console or through
+              Ableton, never both. Two copies a hair apart sound hollow, and it looks exactly like
+              a phase problem.
             </div>
           </section>
 
@@ -163,7 +189,7 @@ export default function StudioManualPage() {
                 <div className={styles.label}>Microphone</div>
                 <div className={styles.value}>Straight to the Apollo</div>
                 <div className={styles.small}>
-                  Voice, acoustic guitar, drums, percussion. See <a href="#recording">Recording</a>.
+                  Voice, acoustic guitar, drums, percussion. See <a href="#microphones">Microphones</a>.
                 </div>
               </div>
             </div>
@@ -264,6 +290,13 @@ export default function StudioManualPage() {
               Gain all the way down, plus the pad, plus 500 ohm, fixed it.
             </p>
 
+            <h3>LA-610 settings: bass</h3>
+            <p>Pedals off, EQ flat, no compression.</p>
+            <La610Panel
+              settings={bass}
+              caption="Bass, so far. Dashed still needs its numbers."
+            />
+
             <h3>LA-610 settings: everything else</h3>
             <table>
               <tbody>
@@ -271,11 +304,6 @@ export default function StudioManualPage() {
                   <th>Instrument</th>
                   <th>Starting point</th>
                   <th>Exact settings</th>
-                </tr>
-                <tr>
-                  <td>Bass</td>
-                  <td>Pedals off. EQ and compression zeroed out.</td>
-                  <td>To log</td>
                 </tr>
                 <tr>
                   <td>Rhodes</td>
@@ -308,6 +336,10 @@ export default function StudioManualPage() {
                 pedal first in line, like a tuner. Some fuzzes drag down the pickups.
               </li>
               <li>
+                <strong>Bass loses its low end:</strong> keep both channels centered. Do not pan
+                them apart like a guitar.
+              </li>
+              <li>
                 <strong>Hum:</strong> try the ground switch on the Countryman.
               </li>
               <li>
@@ -328,721 +360,468 @@ export default function StudioManualPage() {
             </ul>
           </section>
 
-          <section id="recording">
-            <h2>Recording</h2>
-            <p className={styles.lead}>Capture a sound that already belongs on the record.</p>
+          <section id="microphones">
+            <h2>Microphones</h2>
+            <p className={styles.lead}>The other side of the coin. Mics go straight into the Apollo.</p>
 
-            <h3>Microphone Signal Path</h3>
-            <div className={styles.chain}>
-              <span className={styles.node}>Microphone</span>
-              <span className={styles.arrow}>→</span>
-              <span className={styles.node}>Apollo</span>
-              <span className={styles.arrow}>→</span>
-              <span className={styles.node}>Ableton Live 12</span>
-            </div>
+            <h3>What is set up</h3>
+            <Table
+              head={["Mic", "For", "Remember"]}
+              rows={[
+                ["KM184 pair", "Steel string, percussion", "Always up. The only true stereo pair."],
+                ["Sphere L22", "Vocals", "Apollo 7 and 8, same gain on both. See below."],
+                ["TLM-102", "Vocals", "Was sounding harsh through the LA-610."],
+                ["Royer R-10", "Toms", "Boomy up close. Back it off."],
+                ["P-170", "Cymbals", "Overhead."],
+                ["Kick mic, SM57 snare", "Drums", "Tascam 388 preamps. More forgiving headroom."],
+              ]}
+            />
 
-            <h3>Core Hardware</h3>
-            <table>
-              <tbody>
-                <tr>
-                  <th>Category</th>
-                  <th>Current equipment</th>
-                </tr>
-                <tr>
-                  <td>Interfaces</td>
-                  <td>UA Apollo x8p + Apollo Twin Duo via ADAT</td>
-                </tr>
-                <tr>
-                  <td>Monitoring</td>
-                  <td>Focal Alpha Twin Evo + Sub One</td>
-                </tr>
-                <tr>
-                  <td>Microphones</td>
-                  <td>Neumann KM184 pair, TLM-102, Royer R-10, Sphere L22, SM57s</td>
-                </tr>
-                <tr>
-                  <td>Outboard</td>
-                  <td>Universal Audio LA-610 MkII</td>
-                </tr>
-                <tr>
-                  <td>Instruments</td>
-                  <td>Yamaha upright, Moog Mother-32, Korg MS-20, OP-1 Field, Tascam 388</td>
-                </tr>
-              </tbody>
-            </table>
-
-            <h3>Recorded Instrument Principle</h3>
+            <h3>The Sphere</h3>
             <ul>
-              <li>Commit to tone early when the sound is clearly working.</li>
-              <li>Do not print processing merely because it is available.</li>
-              <li>Fix mic placement, performance, noise, and room problems before reaching for corrective plugins.</li>
-              <li>Preserve enough transient and dynamic information for the mix.</li>
-              <li>
-                Mic distance controls low-mid buildup. Directional mics boost low end up
-                close (proximity effect). On the Red Moon Apostles record, close-miked
-                guitar, vocal, bass, and Rhodes piled up in the low mids. Backing the mics
-                off fixed it at the source.
-              </li>
+              <li>It uses two channels, even for one voice. Record both to one stereo track.</li>
+              <li>Put the Sphere plugin first on that track. Without it, you are not hearing the mic model.</li>
+              <li>Mic model, pattern, and close-up bass can all be changed after the take.</li>
+              <li>The pad on the mic itself cannot. Decide that one first.</li>
             </ul>
 
-            <h3>Levels</h3>
-            <p>
-              Recording levels are a real ceiling. Preamp and converter clipping is
-              permanent, so keep comfortable peak margin.
-            </p>
+            <div className={styles.callout}>
+              <strong>Muddy is a distance problem, not a level problem.</strong> Mics add bass up
+              close. On Red Moon Apostles, close-miked guitar, vocal, bass, and Rhodes piled up in
+              the low mids. Backing the mics off fixed it at the source.
+            </div>
+
+            <details>
+              <summary>All the hardware</summary>
+              <Table
+                head={["Category", "Current equipment"]}
+                rows={[
+                  ["Interfaces", "UA Apollo x8p, with Apollo Twin Duo via ADAT for extra channels"],
+                  ["Monitoring", "Focal Alpha Twin Evo, Sub One"],
+                  ["Outboard", "Universal Audio LA-610 MkII, Countryman DI"],
+                  ["Instruments", "Yamaha upright, Rhodes, P-Bass, Moog Mother-32, Korg MS-20, OP-1 Field"],
+                  ["Tape", "Tascam 388"],
+                ]}
+              />
+            </details>
           </section>
 
           <section id="gain-staging">
             <h2>Gain Staging</h2>
-            <p className={styles.lead}>
-              Gain staging exists to preserve headroom and make decisions easier—not to
-              chase an arbitrary meter reading.
+            <p className={styles.lead}>Turn it down. Loud comes last.</p>
+            <Table
+              head={["Stage", "Aim for", "Why"]}
+              rows={[
+                ["Recording", "Peaks between -12 and -6 dBFS", "Hotter does not sound better, and clipping here is permanent."],
+                ["Mixing", "Whatever balances", "Too hot? Turn down the clip or a Utility, before the plugins."],
+                ["Before mastering", "Pre-Master peaks around -6 dBFS", "Lower the whole mix at the Pre-Master, never fader by fader."],
+                ["Mastering", "-1.0 dBTP ceiling", "The limiter makes it loud. Nothing before it has to."],
+              ]}
+            />
+            <p>
+              Ableton tracks and groups cannot clip inside the mix. Only what you record, the master
+              output, and exported files can. So -6 is a good habit, not a law.
             </p>
-
-            <div className={styles.grid}>
-              <div className={styles.card}>
-                <div className={styles.label}>During recording</div>
-                <ul>
-                  <li>Record healthy, unclipped levels.</li>
-                  <li>Leave comfortable peak margin.</li>
-                  <li>Do not normalize everything by default.</li>
-                </ul>
-              </div>
-              <div className={styles.card}>
-                <div className={styles.label}>During mixing</div>
-                <ul>
-                  <li>Build the balance naturally.</li>
-                  <li>Use clip gain or utility gain when a source arrives too hot.</li>
-                  <li>Do not use the limiter to create mix-bus headroom.</li>
-                </ul>
-              </div>
-              <div className={`${styles.card} ${styles.full}`}>
-                <div className={styles.label}>Before mastering</div>
-                <p>
-                  When the mix is complete, lower the entire mix upstream of the mastering
-                  chain until the Pre-Master peaks at roughly <strong>-6 dBFS</strong>. The
-                  exact value can vary; the requirement is clean, comfortable headroom.
-                </p>
-              </div>
-            </div>
-
-            <div className={styles.callout}>
-              <strong>
-                Ableton mixes in floating point, so tracks and buses can’t clip internally.
-              </strong>
-              <br />
-              Only the master output and exported files can. The -6 dBFS pre-master peak is
-              a workflow convention that keeps sessions sane, not a technical requirement.
-              Final loudness comes from the limiter input. Don’t sacrifice balance to stay
-              under -6. A source can go over in a section if it sounds better.
-            </div>
-
-            <div className={`${styles.callout} ${styles.warning}`}>
-              <strong>Do not pull individual faders down after the mix is balanced.</strong>
-              <br />
-              Lower the complete mix at one point before mastering so the internal balance
-              remains unchanged.
-            </div>
           </section>
 
-          <section id="mixing">
-            <h2>Mixing</h2>
-            <p className={styles.lead}>The mix should already feel like the record before the limiter is engaged.</p>
-
-            <h3>Working Order</h3>
-            <ol>
-              <li>Editing and cleanup</li>
-              <li>Static balance</li>
-              <li>Panning</li>
-              <li>Automation</li>
-              <li>Corrective EQ</li>
-              <li>Compression where needed</li>
-              <li>Shared space and depth</li>
-              <li>Reference comparison</li>
-              <li>Pre-master gain check</li>
-            </ol>
-
-            <h3>EQ</h3>
-            <ul>
-              <li>Use EQ to remove distractions or make space.</li>
-              <li>High-pass only where the removed information is not useful.</li>
-              <li>Use TDR Nova when a frequency is intermittently problematic.</li>
-              <li>Avoid static cuts when the problem only appears on certain notes or phrases.</li>
-            </ul>
-
-            <h3>Compression</h3>
-            <ul>
-              <li>Use compression to control movement, consistency, or envelope.</li>
-              <li>Do not compress automatically because an instrument “should” be compressed.</li>
-              <li>Listen for groove and emotional effect before watching gain reduction.</li>
-            </ul>
-
-            <h3>Automation</h3>
-            <ul>
-              <li>Prefer automation when the musical issue changes over time.</li>
-              <li>Ride vocals, bass, reverbs, and transitions instead of over-compressing.</li>
-              <li>Resolve arrangement-level energy problems before adding mastering loudness.</li>
-            </ul>
-          </section>
-
-          <section id="drums-bass">
-            <h2>Drums &amp; Bass</h2>
+          <section id="drums">
+            <h2>Drums</h2>
             <p className={styles.lead}>
-              Build a phase-coherent acoustic drum sound and a solid mono bass first.
-              Then use the impact of the drums to make a little space in the bass, without
-              hearing an obvious compression effect or changing the drum tone.
-            </p>
-            <p className={styles.small}>
-              Recovered from the January 3–4, 2026 sessions (Sidechain Setup in Logic and
-              Drum Sound Troubleshooting). The working Ableton project was reopened on
-              December 29, 2026. Its Return C routing and EQ were still present.
+              Top to bottom: record them, line them up, glue them, then make room for them in
+              the bass.
             </p>
 
-            <h3>1. Establish the sound before processing</h3>
+            <h3>1. Pick the approach</h3>
             <div className={styles.grid}>
               <div className={styles.card}>
-                <div className={styles.label}>Acoustic drums · mono anchor</div>
+                <div className={styles.label}>Right now · small room</div>
+                <div className={styles.value}>Build it in layers</div>
                 <ul>
-                  <li>Start with the main mono drum anchor (P-170 in the January setup). Get the kit sounding convincing on that mic before adding the others.</li>
-                  <li>Bring in the kick, snare, Royer/tom mic, and other supporting channels one at a time. Check the combined sound in mono, especially the low end.</li>
-                  <li>If the sound becomes thin or flabby as a mic is added, check polarity (Ableton Utility) and timing against the anchor. Compare the relevant transient waveforms and listen to the combined sound.</li>
-                  <li>Test kick-in/out, snare-top/bottom, or overhead polarity where those pairs exist. Do not mechanically align every room or overhead mic: the natural arrival time is part of the kit sound.</li>
+                  <li>Quiet kick and snare first. Brushes work.</li>
+                  <li>Toms on their own pass, into the Royer.</li>
+                  <li>Cymbals on their own pass, under the P-170.</li>
+                  <li>To try: kick drum on its side, played with a mallet. Or one tom doing all the work, Velvet Underground style.</li>
                 </ul>
               </div>
               <div className={styles.card}>
-                <div className={styles.label}>Electric bass · P-Bass split</div>
-                <div className={styles.chain}>
-                  <span className={styles.node}>Countryman DI split</span>
-                  <span className={styles.arrow}>→</span>
-                  <span className={styles.node}>Clean Apollo DI + LA-610 color</span>
-                  <span className={styles.arrow}>→</span>
-                  <span className={styles.node}>BASS group</span>
-                </div>
+                <div className={styles.label}>Someday · big room</div>
+                <div className={styles.value}>One great mic, then help</div>
                 <ul>
-                  <li>Capture clean and colored paths separately. Align their recorded transients when necessary and test polarity; combine them centered in mono, not as an artificial stereo bass.</li>
-                  <li>Do not mistake louder for better or a polarity flip for complete time alignment. If the normal sum sounds hollow, investigate timing and double monitoring.</li>
-                  <li>Use Utility/clip gain before the faders to balance the complementary tones. Choose the blend by ear.</li>
+                  <li>Find one overhead that already sounds like the whole kit.</li>
+                  <li>Add kick, snare, and toms underneath, one at a time.</li>
+                  <li>Each one only reinforces. If it does not help, leave it out.</li>
                 </ul>
-                <p className={styles.small}>
-                  Confirmed in January: after the monitoring issue was fixed, the aligned
-                  blend sounded incredible. The sidechain was added after the bass was already working.
-                </p>
               </div>
             </div>
+            <details>
+              <summary>What we learned in the old garage, January 2026</summary>
+              <ul>
+                <li>P-170 about 12 inches above the kick, pointing down, beat laying it horizontal. Horizontal made the kick flat and flappy.</li>
+                <li>KM184s sat about 8 inches over the toms.</li>
+                <li>Cutting the lows hard on the overheads made the kick flap worse, not better.</li>
+                <li>The one-mic idea never fully worked there, because of the kick drum itself.</li>
+              </ul>
+            </details>
 
-            <div className={`${styles.callout} ${styles.warning}`}>
-              <strong>Check monitoring before chasing phase problems.</strong>
-              <br />
-              When monitoring through Apollo Console, avoid hearing a second delayed copy
-              through Ableton input monitoring. Check the routing and monitor only one
-              path at a time before deciding that a mic or DI needs polarity correction.
-              For recording, roughly -18 dBFS average and -12 to -6 dBFS peaks are useful
-              starting points, not targets to force on every transient.
-            </div>
+            <h3>2. Line them up</h3>
+            <ul>
+              <li>Listen in mono. Add one mic at a time and pay attention to the low end.</li>
+              <li>Gets thinner when a mic comes in? Flip its polarity with Utility and keep whichever is fuller.</li>
+              <li>Still not right? Nudge it with Track Delay, 0.05 to 0.10 ms at a time. Leave the main mic at 0. This made the garage kit noticeably fuller.</li>
+              <li>Do not line up everything perfectly. The small delays are what a room sounds like.</li>
+            </ul>
 
-            <h3>2. Make a dedicated, silent drum key</h3>
-            <div className={styles.grid}>
-              <div className={styles.card}>
-                <div className={styles.label}>Audible drum path</div>
-                <div className={styles.chain}>
-                  <span className={styles.node}>Drum tracks</span>
-                  <span className={styles.arrow}>→</span>
-                  <span className={styles.node}>DRUMS group</span>
-                  <span className={styles.arrow}>→</span>
-                  <span className={styles.node}>Mix / Pre-Master</span>
-                </div>
-                <p className={styles.small}>Keep the normal group routing and drum balance intact.</p>
-              </div>
-              <div className={styles.card}>
-                <div className={styles.label}>Control signal only</div>
-                <div className={styles.chain}>
-                  <span className={styles.node}>Selected drum-track Sends C</span>
-                  <span className={styles.arrow}>→</span>
-                  <span className={styles.node}>C DRUMS · EQ Eight</span>
-                  <span className={styles.arrow}>→</span>
-                  <span className={styles.node}>Bass Compressor detector (Post FX)</span>
-                </div>
-                <p className={styles.small}>No second audible drum signal is added to the mix.</p>
-              </div>
+            <h3>3. Glue them</h3>
+            <Table
+              head={["Drum group compressor", "Starting point"]}
+              rows={[
+                ["Ratio", "2:1"],
+                ["Attack", "20 to 30 ms, so the hits get through"],
+                ["Release", "Auto, or 100 to 200 ms"],
+                ["Gain reduction", "1 to 2 dB"],
+              ]}
+            />
+            <p>
+              If the supporting mics get boomy, trim their lows gently: toms below 60 to 80 Hz,
+              overheads below 80 to 120, room mics below 150. Fix phase first.
+            </p>
+
+            <h3>4. Make room in the bass</h3>
+            <p>
+              Kick and bass fight over the same low end. So every time the drums hit, the bass dips
+              1 to 2 dB for a split second. The drums punch through without getting louder. Use it
+              when the drums vanish as soon as the bass comes in. If they already sit well, skip it.
+            </p>
+            <DuckDiagram />
+            <Chain nodes={["Drum tracks, Send E", "Return E: EQ Eight", "Compressor on the bass group"]} />
+            <div className={styles.callout}>
+              <strong>You never hear Return E.</strong> It is a motion sensor. It only tells the bass
+              when to duck.
             </div>
             <ol>
-              <li>Create Return C, named <strong>DRUMS</strong> (the DRUM KEY). Set its Audio To menu to <strong>Sends Only</strong>.</li>
-              <li>Send the clean mono drum anchor to C. The original design also considered the kick and a little floor tom/Royer when needed. Start with the anchor alone; add other sources only if they improve the detector response. Do not blindly send the whole kit, cymbals, or rooms.</li>
-              <li>Turn off C’s own sends to every audible return. Keep C out of the mix and keep the compressor’s source tap at Post FX (before the return fader). The original setup called for C’s fader at -∞ as an extra safeguard; confirm the detector still receives signal.</li>
-              <li>If changing drum faders should not change the amount of bass ducking, consider a pre-fader Send C. Otherwise, leave the send post-fader and check the key after drum balance changes. The December screenshot shows C set to Post; do not change it without comparing the response.</li>
-              <li>Use only EQ Eight as the key filter. There is no need for a compressor, dynamic EQ, reverb, or other audible processing on C.</li>
+              <li>Name Return E “Drum Trigger” and set its Audio To to Sends Only.</li>
+              <li>Send it one main drum mic. Add kick or toms only if it misses hits.</li>
+              <li>Put EQ Eight on it, so cymbals do not set it off.</li>
+              <li>On the bass group, add Ableton’s Compressor. Turn on Sidechain, choose Return E, Post FX.</li>
+              <li>Lower the threshold until the needle dips 1 to 2 dB on real hits.</li>
             </ol>
-
-            <h3>3. Filter what the compressor listens to</h3>
-            <div className={styles.grid}>
-              <div className={styles.card}>
-                <div className={styles.label}>EQ Eight · starting points from January</div>
-                <table>
-                  <thead><tr><th scope="col">Filter</th><th scope="col">Purpose</th></tr></thead>
-                  <tbody>
-                    <tr><td>HPF 45–60 Hz</td><td>Reject sub-rumble and excessive low-end bloom.</td></tr>
-                    <tr><td>Optional +2 dB at 80–120 Hz</td><td>Emphasize the physical body of the drum hit if needed.</td></tr>
-                    <tr><td>LPF 5–8 kHz initially</td><td>Reduce cymbal and stick-noise influence; narrow further if the key reacts too much to the rest of the kit.</td></tr>
-                  </tbody>
-                </table>
-                <p className={styles.small}>
-                  These are tuning options, not a fixed EQ preset. The December session
-                  screenshot shows a much narrower curve, with a high-cut band set to
-                  918 Hz. Preserve that project setting as a starting point for that song;
-                  adjust against actual drum hits rather than resetting it to an old suggestion.
-                </p>
-              </div>
-              <div className={styles.card}>
-                <div className={styles.label}>The distinction that matters</div>
-                <p>
-                  EQ on C determines <strong>what triggers compression</strong>, not what
-                  bass frequencies are removed. With a conventional full-band Compressor,
-                  the entire bass signal is briefly attenuated when the selected drum energy
-                  triggers its detector.
-                </p>
-                <p>
-                  Keep the key static and predictable. TDR Nova is excellent for dynamic
-                  tone correction on audible tracks, but a dynamic processor on this key
-                  would add another level-dependent response. If frequency-selective bass
-                  ducking is genuinely needed, that is a separate technique using dynamic
-                  EQ or multiband processing on the bass itself.
-                </p>
-              </div>
-            </div>
-
-            <h3>4. Set up the bass compressor</h3>
-            <div className={styles.grid}>
-              <div className={styles.card}>
-                <div className={styles.label}>Ableton Compressor · BASS group</div>
-                <table>
-                  <thead><tr><th scope="col">Parameter</th><th scope="col">Baseline</th></tr></thead>
-                  <tbody>
-                    <tr><td>External sidechain</td><td>On</td></tr>
-                    <tr><td>Audio From</td><td>C DRUMS</td></tr>
-                    <tr><td>Input tap</td><td>Post FX</td></tr>
-                    <tr><td>Compressor sidechain EQ</td><td>Off / flat (already filtered on C)</td></tr>
-                    <tr><td>Ratio</td><td>2:1</td></tr>
-                    <tr><td>Attack</td><td>8–15 ms</td></tr>
-                    <tr><td>Release</td><td>80–150 ms</td></tr>
-                    <tr><td>Threshold / key level</td><td>By ear, for about 1–2 dB GR on meaningful hits</td></tr>
-                  </tbody>
-                </table>
-                <p className={styles.small}>
-                  Confirmed in January: the gain reduction meter barely dipped, irregularly,
-                  mostly around 1–2 dB. That was the desired, natural rock response.
-                </p>
-              </div>
-              <div className={styles.card}>
-                <div className={styles.label}>What to listen for</div>
-                <ul>
-                  <li>The kick and the bass feel like they lock together rather than compete for impact.</li>
-                  <li>The bass retains weight and sustain between drum hits.</li>
-                  <li>The compressor does not pump in sympathy with hats, crashes, or room wash.</li>
-                  <li>A/B the compressor at matched output level. The effect should be felt as a tighter rhythm section, not heard as a pronounced volume swell.</li>
-                  <li>If it sounds unnatural, reduce key level, raise threshold, narrow the key, or adjust attack/release to the groove before adding more processing.</li>
-                </ul>
-              </div>
-            </div>
-
-            <h3>5. Drum bus treatment is a separate job</h3>
-            <p>
-              If the audible DRUMS group needs cohesion, use gentle bus compression as a
-              starting point: 2:1, 20–30 ms attack, Auto or 100–200 ms release, around 1–2 dB
-              gain reduction. Let the hits breathe. This is not the bass sidechain compressor
-              and it does not belong on Return C.
-            </p>
-            <p>
-              If a supporting mic contributes unwanted low-frequency buildup, try high-pass
-              filters around 60–80 Hz on toms, 80–120 Hz on overheads, or around 150 Hz on
-              room mics. Listen first; preserve the useful fundamentals and body. A phase or
-              monitor-routing problem is not an EQ problem.
-            </p>
-
-            <h3>6. Troubleshooting and reopening a session</h3>
-            <ul className={styles.checklist}>
-              <li>Expand DRUMS and find which individual channels feed Send C; verify the anchor, send amounts, and pre/post setting.</li>
-              <li>C DRUMS is active, Audio To is Sends Only, EQ Eight is static, and C has no onward effects sends.</li>
-              <li>With bass compression bypassed, raising or lowering drum sends to C should not add, subtract, or phase-cancel audible drums. If the sound changes, inspect the routing and duplicate monitor paths.</li>
-              <li>Expand BASS and confirm its compressor is actually using C DRUMS, Post FX. Play the rhythm section and watch the gain reduction; if it stays at zero, inspect the send levels, detector tap, and threshold.</li>
-              <li>Check the drum and bass blends in mono. A phase problem often appears when the second channel is added, even if each soloed channel sounds great.</li>
-              <li>Once it works, save the setup with the Ableton template. Keep the key silent and record any song-specific changes rather than rebuilding the system from memory.</li>
-            </ul>
-            <div className={styles.callout}>
-              <strong>The key is a motion sensor, not a second drum mix.</strong>
-              <br />
-              It detects the chosen drum impact and tells the bass compressor when to
-              make room. It must never be heard directly.
-            </div>
+            <Table
+              head={["Setting", "Starting point"]}
+              rows={[
+                ["EQ Eight, cut the highs", "918 Hz, from the December song"],
+                ["EQ Eight, cut the lows", "Below about 45 Hz"],
+                ["Compressor ratio", "2:1"],
+                ["Compressor attack", "8 to 15 ms"],
+                ["Compressor release", "80 to 150 ms, timed to the groove"],
+                ["Gain reduction", "1 to 2 dB"],
+              ]}
+            />
+            <details>
+              <summary>If it is not working</summary>
+              <ul>
+                <li><strong>Nothing dips:</strong> check the Send E levels, then Post FX, then the threshold.</li>
+                <li><strong>You can hear the pumping:</strong> raise the threshold or lengthen the attack.</li>
+                <li><strong>Cymbals set it off:</strong> bring the high cut down.</li>
+                <li><strong>The drums change when you move Send E:</strong> it is leaking into the mix. Check Sends Only.</li>
+                <li><strong>Fader moves change the ducking:</strong> switch the send to Pre.</li>
+                <li><strong>Older songs:</strong> this lives on Return C there. Leave those as they are.</li>
+              </ul>
+            </details>
           </section>
 
           <section id="space">
             <h2>Space</h2>
-            <p className={styles.lead}>Think in acoustic environments, not isolated effects.</p>
+            <p className={styles.lead}>
+              Record everything dry. Then put it all in the same few rooms.
+            </p>
             <div className={styles.grid}>
-              <div className={`${styles.card} ${styles.third}`}>
+              <div className={styles.card}>
                 <div className={styles.label}>Return A</div>
-                <div className={styles.value}>Reverb</div>
+                <div className={styles.value}>Huge</div>
+                <SpaceShape shape="huge" />
+                <p className={styles.small}>The cathedral. One or two things live here, not the whole band.</p>
               </div>
-              <div className={`${styles.card} ${styles.third}`}>
+              <div className={styles.card}>
                 <div className={styles.label}>Return B</div>
-                <div className={styles.value}>Delay</div>
+                <div className={styles.value}>Small</div>
+                <SpaceShape shape="small" />
+                <p className={styles.small}>The room everyone is standing in. A little of almost everything.</p>
               </div>
-              <div className={`${styles.card} ${styles.third}`}>
-                <div className={styles.label}>Return C · rock template</div>
-                <div className={styles.value}>DRUMS</div>
-                <p className={styles.small}>Silent sidechain key, not a space effect. See Drums &amp; Bass.</p>
+              <div className={styles.card}>
+                <div className={styles.label}>Return C</div>
+                <div className={styles.value}>Slap</div>
+                <SpaceShape shape="slap" />
+                <p className={styles.small}>One quick echo. Size and attitude without the wash.</p>
+              </div>
+              <div className={styles.card}>
+                <div className={styles.label}>Return D</div>
+                <div className={styles.value}>Delay</div>
+                <SpaceShape shape="delay" />
+                <p className={styles.small}>Repeats in time with the song. Ping-pong goes here, never on the track itself.</p>
               </div>
             </div>
-            <p className={styles.small}>
-              Return map from the reopened December 2026 Ableton project. Small room,
-              plate, ambient reverb, and slapback remain useful shared-effect choices;
-              assign additional returns as needed rather than repurposing the drum key.
+
+            <div className={styles.callout}>
+              <strong>EQ every return.</strong> This is the one that matters most. Reverb on low mids
+              is where the mud comes from.
+            </div>
+
+            <h3>Starting points</h3>
+            <p>None of these are proven yet. Adjust by ear and write down what wins.</p>
+            <Table
+              head={["Return", "Length", "Gap before it starts", "Cut lows below", "Cut highs above"]}
+              rows={[
+                ["A Huge", "5 s or more", "60 to 100 ms", "400 to 600 Hz", "6 to 8 kHz"],
+                ["B Small", "0.3 to 0.6 s", "0 to 10 ms", "200 Hz", "10 kHz"],
+                ["C Slap", "One echo", "80 to 140 ms", "200 Hz", "5 kHz"],
+                ["D Delay", "In time, 2 to 4 repeats", "Synced", "200 Hz", "5 kHz"],
+              ]}
+            />
+            <p>
+              The Abbey Road trick is the same idea, pushed further: cut everything below 600 Hz and
+              above 10 kHz. Want a plate? Try 1.5 to 2.5 seconds on B with a 20 to 40 ms gap.
             </p>
+
+            <h3>Tricks</h3>
             <ul>
-              <li>Use a small number of shared returns to make the arrangement feel coherent.</li>
-              <li>Use predelay, filtering, and send level to place instruments at different depths.</li>
-              <li>Insert reverbs are exceptions, not the default.</li>
+              <li>Returns are 100% wet. The dry sound comes from the track.</li>
+              <li><strong>Keep the vocal clear in a huge reverb:</strong> put a compressor after the reverb on A, triggered by the vocal. It ducks while you sing and blooms when you stop.</li>
+              <li><strong>More gap, more clarity.</strong> A longer gap keeps the voice up front even with a lot of reverb.</li>
+              <li><strong>Pan the reverb opposite the sound.</strong> Guitar left, its room on the right.</li>
+              <li><strong>Automate the send,</strong> not the reverb. Throw one word into A and leave the rest dry.</li>
+            </ul>
+          </section>
+
+          <section id="mixing">
+            <h2>Mixing</h2>
+            <p className={styles.lead}>It should feel like the record before the limiter goes on.</p>
+
+            <h3>The order</h3>
+            <Chain nodes={["Edit", "Balance in mono", "Pan", "Fix with EQ", "Compress if needed", "Space", "Automate", "Compare"]} />
+
+            <h3>The low mids</h3>
+            <p>
+              The usual fight: voice, steel string, drums, Rhodes, bass, and synth all crowding 200
+              to 500 Hz. Work down this list and stop when it opens up.
+            </p>
+            <ol>
+              <li><strong>Mute the doubles.</strong> Stacked parts smear the low mids faster than anything.</li>
+              <li><strong>Pick one owner per section.</strong> One instrument gets the low mids. Everyone else gives them up.</li>
+              <li><strong>Pan harder.</strong> Before any EQ.</li>
+              <li><strong>Check the reverb returns.</strong> See Space.</li>
+              <li><strong>Cut what is left.</strong> TDR Nova on the Rhodes or guitars, triggered by the vocal, so 200 to 500 Hz only dips while you sing.</li>
+            </ol>
+
+            <h3>Mono and stereo</h3>
+            <p>
+              Most tracks should be mono. Save real stereo for one or two features. Kick, snare,
+              bass, and lead vocal stay in the center.
+            </p>
+            <p>Ableton’s meter always shows two bars, so do not trust it. Look at the waveform:</p>
+            <Table
+              head={["Waveform", "What you have"]}
+              rows={[
+                ["One", "Mono"],
+                ["Two, identical", "Mono pretending to be stereo"],
+                ["Two, different", "Real stereo"],
+                ["One plus a flat line", "Input set to 1/2 with one cable. Set it to 1 or 2."],
+              ]}
+            />
+            <ul>
+              <li>Two separate takes, left and right, are wider than any plugin.</li>
+              <li>Panning a stereo track? Right-click the pan knob and choose Split Stereo Pan Mode.</li>
+              <li>Utility at 0% width makes anything mono. Handy for checking.</li>
+              <li>After panning, check in mono again. Hard-panned parts get a little quieter there.</li>
+            </ul>
+
+            <h3>EQ, compression, automation</h3>
+            <ul>
+              <li>Problem on every note? Use a normal EQ cut. Only on some notes? Use TDR Nova.</li>
+              <li>Compress for movement or consistency, not because you are supposed to.</li>
+              <li>Ride the vocal, bass, and reverb by hand before reaching for more compression.</li>
             </ul>
           </section>
 
           <section id="mastering">
             <h2>Mastering</h2>
-            <p className={styles.lead}>Mastering enhances a completed mix. It does not rescue one.</p>
+            <p className={styles.lead}>It makes a finished mix better. It does not rescue one.</p>
 
-            <h3>Current Chain</h3>
-            <div className={styles.chain}>
-              <span className={styles.node}>ATR-102 (optional)</span>
-              <span className={styles.arrow}>→</span>
-              <span className={styles.node}>Gentle EQ (if needed)</span>
-              <span className={styles.arrow}>→</span>
-              <span className={styles.node}>
-                Ableton Limiter (True Peak, -1.0 dBTP, 6 ms lookahead, Auto)
-              </span>
-              <span className={styles.arrow}>→</span>
-              <span className={styles.node}>Youlean Loudness Meter</span>
-            </div>
-
-            <div className={styles.grid}>
-              <div className={styles.card}>
-                <div className={styles.label}>Limiter baseline</div>
-                <table>
-                  <tbody>
-                    <tr>
-                      <th>Parameter</th>
-                      <th>Starting value</th>
-                    </tr>
-                    <tr>
-                      <td>Plugin</td>
-                      <td><strong>Ableton Limiter</strong> (Live 12.1+)</td>
-                    </tr>
-                    <tr>
-                      <td>Mode</td>
-                      <td><strong>True Peak</strong></td>
-                    </tr>
-                    <tr>
-                      <td>Output / Ceiling</td>
-                      <td><strong>-1.0 dBTP</strong></td>
-                    </tr>
-                    <tr>
-                      <td>Lookahead</td>
-                      <td><strong>6 ms</strong></td>
-                    </tr>
-                    <tr>
-                      <td>Release</td>
-                      <td><strong>Auto</strong></td>
-                    </tr>
-                    <tr>
-                      <td>Gain reduction</td>
-                      <td><strong>2–4 dB</strong> on loudest passages</td>
-                    </tr>
-                  </tbody>
-                </table>
-                <p className={styles.small}>
-                  Use one limiter. If a non-true-peak limiter is ever used, its ceiling is
-                  sample peak (dBFS), not dBTP. Set it lower and verify true peak in
-                  Youlean.
-                </p>
-              </div>
-              <div className={styles.card}>
-                <div className={styles.label}>Youlean checks</div>
-                <ul>
-                  <li>Integrated LUFS</li>
-                  <li>Short-Term LUFS</li>
-                  <li>True Peak</li>
-                  <li>Loudness Range</li>
-                </ul>
-                <p className={styles.small}>
-                  Switch the preset off DEFAULT (that targets -23 LUFS broadcast) to a
-                  streaming preset. Reset and measure full-song passes for integrated LUFS.
-                </p>
-              </div>
-            </div>
-
-            <h3>Loudness Philosophy</h3>
-            <ul>
-              <li>Mix by ear first.</li>
-              <li>Use the limiter to raise final level, not to solve balance problems.</li>
-              <li>Use Youlean to verify the result.</li>
-              <li>Do not select a target LUFS number without considering genre, arrangement, density, and reference masters.</li>
-              <li>Compare perceived loudness at matched playback level.</li>
-              <li>
-                Judge album consistency by each song’s loudest sections (short-term LUFS of
-                the loudest passages), not integrated LUFS. Dynamic songs measure quieter
-                overall even when their loud moments match.
-              </li>
-              <li>
-                BADGER example: integrated spread -12.6 to -15.8 LUFS, but the loudest
-                sections of tracks 1–6 landed within 0.5 dB of each other. A gentle slope
-                from a punchy opener to a dynamic closer is fine.
-              </li>
+            <h3>Before you start</h3>
+            <ul className={styles.checklist}>
+              <li>Edits and crossfades done</li>
+              <li>Balance and automation feel finished</li>
+              <li>Drums and bass hold up in mono</li>
+              <li>Return E is silent</li>
+              <li>Compared with references at the same volume</li>
+              <li>Pre-Master peaks around -6 dBFS</li>
             </ul>
 
-            <h3>Dither</h3>
+            <h3>The chain</h3>
+            <Chain nodes={["ATR-102, optional", "Gentle EQ, if needed", "Ableton Limiter", "Youlean Loudness Meter"]} />
+            <Table
+              head={["Ableton Limiter", "Setting"]}
+              rows={[
+                ["Version", "Live 12.1 or later"],
+                ["Mode", "True Peak"],
+                ["Ceiling", "-1.0 dBTP"],
+                ["Lookahead", "6 ms"],
+                ["Release", "Auto"],
+                ["Gain reduction", "2 to 4 dB, only at the loudest parts"],
+              ]}
+            />
+            <ul>
+              <li>One limiter, one chain for the whole album. Per song, change only how hard you push into the limiter.</li>
+              <li>ATR-102 adds a little tape glue. If you cannot hear it helping, take it off.</li>
+              <li>UAD Precision Limiter is retired. It misses true peaks: Swan Song read -1.0 dBFS but really hit +0.4 dBTP.</li>
+            </ul>
             <p>
-              None on 24-bit masters. Any 16-bit export: triangular dither, rendered as its
-              own export from the session, dithered once at the final step. Never convert an
-              already-dithered file.
+              <strong>True peak</strong> is how high the sound really goes once it is played back or
+              turned into an MP3. It can be higher than the meter says. Pick attacks and string snaps
+              are the usual cause.
             </p>
 
-            <h3>Reference Tracks</h3>
+            <h3>How loud</h3>
             <ul>
-              <li>Route references so they bypass the mastering chain.</li>
-              <li>Level-match before comparing tonal balance or punch.</li>
-              <li>Use several references rather than copying one master.</li>
-              <li>Check low end, vocal position, transient impact, stereo width, and overall density.</li>
+              <li>Use your ears first. Youlean only confirms it.</li>
+              <li>Switch Youlean off its Default preset, which is for broadcast. Reset it and play the whole song.</li>
+              <li>Match songs by their <strong>loudest sections</strong>, not their overall number. Quiet songs always measure lower.</li>
+              <li>BADGER ran from -12.6 to -15.8 LUFS overall, but the loudest parts of tracks 1 to 6 were within half a dB. That is why it holds together.</li>
+              <li>References skip the mastering chain and get matched in volume before you compare.</li>
             </ul>
-          </section>
 
-          <section id="streaming-specs">
-            <h2>Streaming Specs</h2>
-            <p className={styles.lead}>Spotify, verified November 2026.</p>
+            <h3>Streaming</h3>
+            <p className={styles.small}>Spotify, checked November 2026. Check again before each release.</p>
             <ul>
-              <li>Spotify normalizes playback to -14 LUFS integrated (ITU-R BS.1770).</li>
-              <li>
-                Louder masters are turned down. Softer masters are turned up only as far as
-                their true peak allows, leaving 1 dB of headroom for lossy encoding.
-              </li>
-              <li>
-                Keep true peak below -1 dBTP. If a master is louder than -14 LUFS, Spotify
-                recommends true peak below -2 dBTP.
-              </li>
-              <li>
-                In album playback, Spotify normalizes the whole album at once, so relative
-                levels between songs are preserved.
-              </li>
-              <li>
-                Premium listeners can choose Quiet (-19 LUFS), Normal (-14), or Loud (-11).
-              </li>
-              <li>Being louder than -14 LUFS gains nothing on Spotify.</li>
+              <li>Everything plays back at about -14 LUFS. Going louder gains nothing.</li>
+              <li>Keep true peak below -1 dBTP. If the master is louder than -14, Spotify suggests -2.</li>
+              <li>Quiet masters are only turned up as far as their peaks allow.</li>
+              <li>Albums are adjusted as a whole, so the levels between songs survive.</li>
             </ul>
             <p className={styles.small}>
-              Source:{" "}
               <a
                 href="https://support.spotify.com/artists/article/loudness-normalization/"
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                support.spotify.com/artists/article/loudness-normalization
+                Spotify’s loudness page →
               </a>
             </p>
 
-            <div className={styles.callout}>
-              <strong>Re-check these specs before each release.</strong>
-              <br />
-              They change.
-            </div>
+            <h3>Sign-off</h3>
+            <ul className={styles.checklist}>
+              <li>Youlean true peak at or below -1.0 dBTP, whole song</li>
+              <li>No pumping, no flattened hits</li>
+              <li>Checked quiet, loud, on headphones, and in the car</li>
+              <li>Measured again after every new bounce. Open once went out with a -2.5 ceiling left on.</li>
+              <li>Songs from another session use the same master settings. Devils and Bones came out 1.5 dB low.</li>
+              <li>Endings fade naturally. Silence at the start and end is on purpose.</li>
+            </ul>
           </section>
 
           <section id="export">
-            <h2>Export & Delivery</h2>
+            <h2>Export &amp; Archive</h2>
+            <p className={styles.lead}>Get it out the door, then make sure it still opens in ten years.</p>
             <div className={styles.grid}>
               <div className={styles.card}>
                 <div className={styles.label}>Album masters</div>
                 <ul>
-                  <li>WAV</li>
-                  <li>44.1 kHz</li>
-                  <li>24-bit</li>
-                  <li>24-bit WAV for streaming, no dither</li>
-                  <li>Plus an MP3 reference copy</li>
-                  <li>Consistent file naming</li>
-                  <li>No accidental normalization</li>
+                  <li>WAV, 44.1 kHz, 24-bit</li>
+                  <li>Normalize off, no dither</li>
+                  <li>Plus an MP3 for reference</li>
+                  <li>16-bit only if someone asks. Export it fresh from the session with triangular dither.</li>
                 </ul>
               </div>
               <div className={styles.card}>
-                <div className={styles.label}>Film-score delivery</div>
+                <div className={styles.label}>Film score</div>
                 <ul>
-                  <li>Stereo WAV per cue</li>
-                  <li>44.1 kHz / 24-bit</li>
-                  <li>Approximately 2 seconds pre-roll and post-roll</li>
-                  <li>Consistent start times where required</li>
-                  <li>Possible stems: strings, bass/low, drones, lead/solo, FX</li>
+                  <li>Stereo WAV per cue, 44.1 kHz, 24-bit</li>
+                  <li>About 2 seconds of silence before and after</li>
+                  <li>Matching start times when needed</li>
+                  <li>Stems: strings, bass and lows, drones, lead, FX</li>
                 </ul>
-              </div>
-              <div className={`${styles.card} ${styles.full}`}>
-                <div className={styles.label}>Folders</div>
-                <p>Keep each format in its own clearly labeled folder.</p>
               </div>
             </div>
+
+            <h3>When the song is done</h3>
+            <ol>
+              <li>In Ableton: File, Collect All and Save. It pulls every sample into the Project folder.</li>
+              <li>
+                It cannot save your plugins. So also export every track as plain audio, effects
+                included. Those will open anywhere, forever.
+              </li>
+              <li>Put the approved master in Final.</li>
+              <li>Copy the whole folder to two drives.</li>
+              <li>Open it once on the laptop. If it plays there, it is really saved.</li>
+            </ol>
           </section>
 
-          <section id="plugin-notes">
-            <h2>Plugin Notes</h2>
+          <section id="resources">
+            <h2>Resources</h2>
+            <p className={styles.lead}>A running list. Try the free one first.</p>
 
-            <details open>
-              <summary>Ableton Limiter (Live 12.1+)</summary>
-              <p><strong>Purpose:</strong> final loudness and peak control.</p>
-              <p><strong>Baseline:</strong> True Peak mode, Soft Clip, Mid/Side, 6 ms lookahead, -1.0 dBTP ceiling, Auto release, approximately 2–4 dB maximum gain reduction on loudest passages.</p>
-              <p><strong>Do not use for:</strong> fixing gain staging, flattening an unstable mix, or replacing automation.</p>
-            </details>
+            <h3>Free</h3>
+            <Table
+              head={["Plugin", "What it is for"]}
+              rows={[
+                ["TDR Nova", "EQ that only cuts when the problem shows up. The first one to reach for."],
+                ["TDR Kotelnikov", "Invisible compressor for a group or the master. Go easy."],
+                ["TDR SlickEQ", "Broad, musical tone moves."],
+                ["Voxengo SPAN", "See the low-mid pileup, and compare with a reference."],
+                ["Youlean Loudness Meter", "Loudness and true peak."],
+                ["Klanghelm DC1A", "Two-knob compressor with character."],
+                ["Valhalla Supermassive", "Enormous reverbs and delays. A natural for Return A."],
+              ]}
+            />
 
-            <details>
-              <summary>Precision Limiter (UAD)</summary>
-              <p><strong>Status:</strong> retired from the master bus.</p>
-              <p>
-                Sounds good, but it limits sample peaks only and can’t catch inter-sample
-                (true) peaks. On BADGER, Swan Song held -1.0 dBFS but reached +0.4 dBTP.
-              </p>
-            </details>
+            <h3>Free and open source</h3>
+            <Table
+              head={["Plugin", "What it is for"]}
+              rows={[
+                ["Neural Amp Modeler", "Real amps and pedals, captured. Loads the free TONE3000 library. Made for Channel 2."],
+                ["Airwindows Consolidated", "Hundreds of small, odd, great-sounding tools in one plugin. Tape, console, saturation."],
+                ["Chow Tape Model", "Reel-to-reel tape, from subtle to wrecked."],
+                ["Surge XT", "Deep synth that covers almost everything."],
+                ["OB-Xf", "Big, warm Oberheim-style pads and brass."],
+                ["Dexed", "Yamaha DX7. Loads the original patches."],
+              ]}
+            />
 
-            <details>
-              <summary>Youlean Loudness Meter</summary>
-              <p><strong>Purpose:</strong> post-limiter verification of loudness and true peak.</p>
-              <p><strong>Watch:</strong> Integrated LUFS, Short-Term LUFS, True Peak, Loudness Range.</p>
-            </details>
-
-            <details>
-              <summary>TDR Nova</summary>
-              <p><strong>Purpose:</strong> dynamic frequency correction.</p>
-              <p><strong>Best use:</strong> resonances, harshness, or buildup that appears only at specific moments.</p>
-              <p><strong>Drum-key exception:</strong> keep the C DRUMS detector filter static with EQ Eight. Nova on the audible bass is a separate option for selective frequency control, not the original full-band ducking recipe.</p>
-            </details>
-
-            <details>
-              <summary>EQ Eight &amp; Ableton Compressor · drum/bass key</summary>
-              <p><strong>Purpose:</strong> use the filtered drum impact to trigger gentle bass gain reduction.</p>
-              <p><strong>Baseline:</strong> C DRUMS, Sends Only, EQ Eight static, Compressor on BASS with external C DRUMS Post FX input, 2:1, 8–15 ms attack, 80–150 ms release, 1–2 dB gain reduction.</p>
-              <p>See <a href="#drums-bass"><strong>Drums &amp; Bass</strong></a> for routing, filter tuning, and the silence test.</p>
-            </details>
-
-            <details>
-              <summary>ATR-102</summary>
-              <p><strong>Purpose:</strong> subtle tape character and cohesion.</p>
-              <p><strong>Status:</strong> optional. Remove it if it does not clearly improve the master.</p>
-            </details>
-
-            <h3>Free Plugin Kit</h3>
-            <ul>
-              <li><strong>TDR Nova:</strong> dynamic EQ for intermittent problems.</li>
-              <li>
-                <strong>TDR Kotelnikov:</strong> transparent, mastering-grade bus
-                compressor. Easy to overdo, keep it subtle.
-              </li>
-              <li>
-                <strong>TDR SlickEQ:</strong> musical console-style EQ for broad tone moves.
-              </li>
-              <li>
-                <strong>Voxengo SPAN:</strong> spectrum analyzer and correlation meter for
-                spotting low-mid buildup and comparing to references. No LUFS, keep Youlean
-                for loudness.
-              </li>
-              <li><strong>Klanghelm DC1A:</strong> simple one-knob character compressor.</li>
-              <li>
-                <strong>Valhalla Supermassive:</strong> lush ambient reverb and delay. A
-                flavor tool, not a workhorse.
-              </li>
-              <li>
-                <strong>Youlean Loudness Meter:</strong> loudness and true peak verification.
-              </li>
-            </ul>
-
-            <h3>Paid upgrade path (only if justified)</h3>
-            <p>
-              FabFilter Pro-L 2 ($199, often on sale). Industry-standard true-peak limiter
-              with built-in loudness metering. Buy only if it wins a level-matched blind
-              comparison against Ableton’s Limiter on real material.
-            </p>
-          </section>
-
-          <section id="checklists">
-            <h2>Checklists</h2>
-
-            <div className={styles.grid}>
-              <div className={styles.card}>
-                <div className={styles.label}>Before mastering</div>
-                <ul className={styles.checklist}>
-                  <li>Editing and crossfades complete</li>
-                  <li>No clipping anywhere in the mix path</li>
-                  <li>Static balance feels finished</li>
-                  <li>Automation complete</li>
-                  <li>Low end translates</li>
-                  <li>Drum and bass channels sound coherent in mono; no duplicated monitor paths</li>
-                  <li>If used, C DRUMS is inaudible and triggers only subtle bass ducking</li>
-                  <li>References checked at matched level</li>
-                  <li>Pre-Master peaks around -6 dBFS</li>
-                </ul>
-              </div>
-
-              <div className={styles.card}>
-                <div className={styles.label}>Master approval</div>
-                <ul className={styles.checklist}>
-                  <li>Limiter ceiling is -1.0 dBTP</li>
-                  <li>Gain reduction remains musically acceptable</li>
-                  <li>Youlean measurements captured</li>
-                  <li>No audible pumping or transient collapse</li>
-                  <li>Checked quietly and loudly</li>
-                  <li>Checked on headphones</li>
-                  <li>Checked in the car</li>
-                  <li>Youlean true peak max at or below -1.0 dBTP over a full pass</li>
-                  <li>
-                    Re-measure every re-bounce. A leftover setting can sneak in (BADGER:
-                    Open re-bounced with a -2.5 ceiling left on).
-                  </li>
-                  <li>
-                    Songs mixed in a separate session: match the master chain settings to
-                    the main session (BADGER: Devils and Bones came out 1.5 dB low)
-                  </li>
-                  <li>
-                    Endings fade naturally, no cut-offs. Head and tail silence is
-                    intentional.
-                  </li>
-                  <li>Exports landed in the right folders with the right names</li>
-                  <li>Final WAV archived</li>
-                </ul>
-              </div>
+            <h3>Paid, the industry standards</h3>
+            <p className={styles.small}>Prices are from December 2026 where listed. Most go on sale.</p>
+            <Table
+              head={["Plugin", "Why people buy it", "Free first"]}
+              rows={[
+                ["FabFilter Pro-Q 4, $179", "The EQ most engineers would keep if they could keep one", "TDR Nova"],
+                ["FabFilter Pro-L 2, $199", "The standard mastering limiter", "Ableton Limiter"],
+                ["Oeksound Soothe3, $249", "Takes harshness off voices and cymbals by itself", "TDR Nova"],
+                ["Valhalla VintageVerb, $50", "The reverb on everything. Best value here.", "Supermassive"],
+                ["Soundtoys EchoBoy", "The delay. Slap, tape, and everything between", "Ableton Echo"],
+                ["Soundtoys Decapitator", "Saturation with real attitude", "Airwindows"],
+                ["iZotope RX", "Removes hum, clicks, and noise from a take you love", "None as good"],
+              ]}
+            />
+            <div className={styles.callout}>
+              <strong>The rule for buying:</strong> it has to beat what you own, at the same volume,
+              without knowing which is which, on a real song.
             </div>
           </section>
 
           <section id="open-questions">
             <h2>Open Questions</h2>
-            <p className={styles.lead}>
-              Items to verify through actual work on the current album rather than turning
-              into premature rules.
-            </p>
+            <p className={styles.lead}>Things to find out by working, not by guessing.</p>
             <ul>
-              <li>Final integrated LUFS range that best suits the Red Moon Apostles record.</li>
-              <li>Whether ATR-102 remains part of the final album chain.</li>
-              <li>Final reference-track list.</li>
-              <li>Exact album-wide low-end standard.</li>
-              <li>Verify the current Ableton project’s exact C send sources/levels, low-cut value, and BASS compressor settings against the recovered January baseline before treating this song’s settings as a universal template.</li>
-              <li>
-                Whether every track shares one mastering chain or requires song-specific
-                variations. <strong>Resolved:</strong> one shared mastering chain.
-                Song-specific changes only to limiter input level.
-              </li>
-              <li>
-                Final dither policy for any 16-bit derivative exports.{" "}
-                <strong>Resolved:</strong> see the dither line in Mastering.
-              </li>
-              <li>
-                Level-matched blind test of Ableton Limiter vs Pro-L 2 trial on the next
-                record.
-              </li>
+              <li>Exact LA-610 settings for bass, Rhodes, and synths</li>
+              <li>Which reverb settings win on A, B, and C</li>
+              <li>The real bass compressor settings in the December song</li>
+              <li>Best loudness range and low end for the Red Moon Apostles record</li>
+              <li>Whether ATR-102 stays in the master chain</li>
+              <li>The go-to list of reference tracks</li>
+              <li>Ableton Limiter against Pro-L 2, compared blind</li>
             </ul>
           </section>
 
           <footer className={styles.footer}>
-            This is a working document. Technical decisions should be updated only after
-            they are tested in context and proven useful.
+            A working document. Things earn their place by working on a real song.
           </footer>
         </div>
       </main>

@@ -334,6 +334,55 @@
   color: var(--sm-muted);
 }
 
+.step {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* ── Small diagrams ──────────────────────────────────────── */
+
+.shape {
+  display: block;
+  width: 100%;
+  max-width: 340px;
+  margin: 18px 0 4px;
+}
+
+.shapeBase {
+  stroke: var(--sm-line);
+  stroke-width: 1;
+}
+
+.shapeDry {
+  fill: var(--sm-text);
+}
+
+.shapeWet {
+  fill: var(--sm-accent);
+  opacity: 0.75;
+}
+
+.duck {
+  display: block;
+  width: 100%;
+  max-width: 640px;
+  margin: 22px 0;
+  font-family: var(--sm-mono);
+}
+
+.duckLabel {
+  fill: var(--sm-muted);
+  font-size: 11px;
+}
+
+.duckLine {
+  fill: none;
+  stroke: var(--sm-accent);
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+}
+
 /* ── LA-610 patch sheet ──────────────────────────────────── */
 
 .panel {
@@ -404,6 +453,17 @@
   stroke-width: 1.5;
 }
 
+.panelCap {
+  fill: var(--sm-bg);
+  stroke: var(--sm-line);
+  stroke-width: 1;
+}
+
+.panelNotch {
+  stroke: var(--sm-muted);
+  stroke-width: 1;
+}
+
 .panelUnset {
   fill: none;
   stroke: var(--sm-muted);
@@ -447,7 +507,7 @@
 .content table {
   width: 100%;
   border-collapse: collapse;
-  margin: 18px 0 8px;
+  margin: 18px 0 20px;
   font-size: 0.95rem;
 }
 
@@ -481,6 +541,27 @@
   padding-left: 1.25rem;
 }
 
+.content ul {
+  list-style: disc;
+}
+
+.content ol {
+  list-style: decimal;
+  padding-left: 2.1rem;
+}
+
+.content p + p {
+  margin-top: 12px;
+}
+
+.content li::marker {
+  color: var(--sm-muted);
+}
+
+.content .checklist {
+  list-style: none;
+}
+
 .content li {
   margin: 0.35rem 0;
 }
@@ -510,6 +591,7 @@
 /* ── Details ─────────────────────────────────────────────── */
 
 .content details {
+  margin-top: 22px;
   border-top: 1px solid var(--sm-line);
   padding: 16px 0;
 }
