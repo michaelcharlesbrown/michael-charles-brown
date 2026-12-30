@@ -2,7 +2,8 @@ import styles from "./studio-manual.module.css"
 
 /* Patch sheet for the LA-610 MkII. Simplified line diagram, not a replica.
    Pass a new settings object to draw another instrument. Leave a setting
-   out and it is drawn dashed, meaning "not logged yet". */
+   out and it is drawn dashed, meaning "not logged yet". The Meter and Mode
+   knobs are left off on purpose: they are for checking levels, not settings. */
 
 type Position = "up" | "middle" | "down"
 
@@ -19,7 +20,6 @@ export type La610Settings = {
   lowGain?: string
   peakReduction?: number
   compGain?: number
-  mode?: string
 }
 
 type Tick = { label: string; angle: number }
@@ -30,7 +30,6 @@ const spread = (labels: string[], step: number): Tick[] =>
 const GAIN = spread(["-10", "-5", "0", "+5", "+10"], 36)
 const INPUT = spread(["500", "2.0K", "Line", "47K", "2.2M"], 44)
 const EQ = spread(["-9", "-6", "-4.5", "-3", "-1.5", "0", "+1.5", "+3", "+4.5", "+6", "+9"], 30)
-const MODE = spread(["Byp", "Comp", "Limit"], 48)
 const DIAL = spread(["0", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10"], 30)
 
 const at = (cx: number, cy: number, r: number, angle: number) => {
@@ -154,10 +153,9 @@ export default function La610Panel({ settings: s, caption }: { settings: La610Se
           <Toggle x={56} y={216} up="100" middle="200" down="70" value={s.lowFreq} />
           <Stepped cx={146} cy={216} title="Low" titleY={154} ticks={EQ} value={s.lowGain} />
         </svg>
-        <svg viewBox="0 0 384 290" className={styles.panelComp} aria-hidden="true">
+        <svg viewBox="0 0 288 290" className={styles.panelComp} aria-hidden="true">
           <Dial cx={76} cy={146} title="Peak Reduction" titleY={62} value={s.peakReduction} />
           <Dial cx={212} cy={146} title="Comp Gain" titleY={62} value={s.compGain} />
-          <Stepped cx={328} cy={150} title="Mode" titleY={204} ticks={MODE} value={s.mode} />
         </svg>
       </div>
       <figcaption className={styles.small}>{caption}</figcaption>

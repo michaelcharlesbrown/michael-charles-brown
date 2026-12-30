@@ -247,7 +247,7 @@ export default function StudioManualPage() {
             </p>
             <La610Panel
               settings={guitar}
-              caption="Guitar. Green is set. Dashed is not logged yet."
+              caption="Guitar. Green is where it goes."
             />
             <table>
               <tbody>
@@ -329,6 +329,17 @@ export default function StudioManualPage() {
                 </tr>
               </tbody>
             </table>
+
+            <h3>Checking levels</h3>
+            <p>
+              Same routine for every instrument. The Meter and Mode knobs are only for this, so they
+              are not on the sheets.
+            </p>
+            <ol>
+              <li>Mode on BYP, meter on PREAMP. Get the preamp level right by itself.</li>
+              <li>Mode on COMP, meter on OUTPUT. Check what is leaving the box.</li>
+              <li>Record, with the compressor in.</li>
+            </ol>
 
             <h3>In Ableton</h3>
             <p>
