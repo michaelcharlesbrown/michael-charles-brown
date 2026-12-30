@@ -334,6 +334,114 @@
   color: var(--sm-muted);
 }
 
+/* ── LA-610 patch sheet ──────────────────────────────────── */
+
+.panel {
+  margin: 24px 0 26px;
+}
+
+.panelFace {
+  display: flex;
+  border: 1px solid var(--sm-line);
+  border-radius: var(--sm-radius);
+  background: var(--sm-panel);
+  overflow: hidden;
+}
+
+.panelFace svg {
+  display: block;
+  min-width: 0;
+  font-family: var(--sm-mono);
+}
+
+.panelFace svg + svg {
+  border-left: 1px solid var(--sm-line);
+}
+
+/* Widths follow each drawing's own proportions so all three match in height. */
+.panelPreamp {
+  flex: 356 1 0;
+}
+
+.panelEq {
+  flex: 210 1 0;
+}
+
+.panelComp {
+  flex: 384 1 0;
+}
+
+.panelTitle,
+.panelTick,
+.panelTickOn,
+.panelReadout {
+  text-anchor: middle;
+  font-size: 11px;
+}
+
+.panelTitle {
+  fill: var(--sm-text);
+  font-size: 13px;
+}
+
+.panelTick {
+  fill: var(--sm-muted);
+}
+
+.panelTickOn,
+.panelReadout {
+  fill: var(--sm-accent);
+  font-weight: 700;
+}
+
+.panelReadout {
+  font-size: 15px;
+}
+
+.panelKnob {
+  fill: var(--sm-panel-2);
+  stroke: var(--sm-muted);
+  stroke-width: 1.5;
+}
+
+.panelUnset {
+  fill: none;
+  stroke: var(--sm-muted);
+  stroke-width: 1.25;
+  stroke-dasharray: 3 4;
+}
+
+.panelPointer {
+  stroke: var(--sm-accent);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+.panelLever {
+  fill: var(--sm-accent);
+}
+
+/* Stack the three parts on phones so the labels stay readable. */
+@media (max-width: 700px) {
+  .panelFace {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .panelFace svg {
+    flex: none;
+    width: 100%;
+  }
+
+  .panelFace .panelEq {
+    width: 62%;
+  }
+
+  .panelFace svg + svg {
+    border-left: 0;
+  }
+}
+
 /* ── Tables ──────────────────────────────────────────────── */
 
 .content table {

@@ -1,5 +1,19 @@
 import styles from "./studio-manual.module.css"
+import La610Panel, { type La610Settings } from "./La610Panel"
 import StudioNav from "./StudioNav"
+
+const guitar: La610Settings = {
+  gain: "-10",
+  input: "500",
+  pad: "up",
+  level: 8.5,
+  highFreq: "middle",
+  highGain: "+1.5",
+  lowFreq: "middle",
+  lowGain: "-1.5",
+  peakReduction: 1.5,
+  compGain: 6.5,
+}
 
 export default function StudioManualPage() {
   return (
@@ -201,6 +215,10 @@ export default function StudioManualPage() {
               Dialed in December 2026 with the humbuckers. Full, bright, lush. This is home
               position. Everything else starts from here.
             </p>
+            <La610Panel
+              settings={guitar}
+              caption="Guitar. Green is set. Dashed is not logged yet."
+            />
             <table>
               <tbody>
                 <tr>
