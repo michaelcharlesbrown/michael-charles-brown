@@ -7,6 +7,8 @@ const guitar: La610Settings = {
   gain: "-10",
   input: "500",
   pad: "up",
+  polarity: "down",
+  phantom: "up",
   level: 8.5,
   highFreq: "middle",
   highGain: "+1.5",
@@ -18,6 +20,8 @@ const guitar: La610Settings = {
 
 /* Only what is known so far. Fill in the rest as it gets dialed in. */
 const bass: La610Settings = {
+  polarity: "down",
+  phantom: "up",
   highGain: "0",
   lowGain: "0",
   peakReduction: 0,
@@ -258,6 +262,14 @@ export default function StudioManualPage() {
                 <tr>
                   <td>Pad</td>
                   <td>-15 dB, on</td>
+                </tr>
+                <tr>
+                  <td>+48V</td>
+                  <td>On. It powers the Countryman.</td>
+                </tr>
+                <tr>
+                  <td>Polarity</td>
+                  <td>In, switch down. That is normal. Leave it there.</td>
                 </tr>
                 <tr>
                   <td>Gain</td>
