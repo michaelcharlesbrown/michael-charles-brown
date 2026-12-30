@@ -450,7 +450,7 @@ export default function StudioManualPage() {
           <section id="drums">
             <h2>Drums</h2>
             <p className={styles.lead}>
-              Top to bottom: record them, line them up, glue them, then make room for them in
+              Top to bottom: record them, line them up, glue them, crush them, then make room for them in
               the bass.
             </p>
 
@@ -509,7 +509,43 @@ export default function StudioManualPage() {
               overheads below 80 to 120, room mics below 150. Fix phase first.
             </p>
 
-            <h3>4. Make room in the bass</h3>
+            <h3>4. Crush a copy</h3>
+            <p>
+              Keep the normal drums. Slam a second copy until it sounds ridiculous, then sneak it in
+              underneath. You should not notice it until it is gone.
+            </p>
+            <ol>
+              <li>Make an audio track called Crush. Audio From: the Drums group. Monitor: In.</li>
+              <li>EQ first. Cut some highs so the cymbals do not turn into hiss.</li>
+              <li>Compressor: 10:1, fastest attack, fast release, 15 to 20 dB of gain reduction.</li>
+              <li>Saturator if you want it nastier.</li>
+              <li>Fader all the way down. Bring it up until you miss it when it is muted.</li>
+            </ol>
+            <p>
+              Push it up front instead of underneath and it becomes the washed-out 60s drum sound.
+            </p>
+            <details>
+              <summary>Crushing through the LA-610</summary>
+              <Chain nodes={["Apollo line out", "LA-610 line input, on the back", "Apollo 1"]} />
+              <ul>
+                <li>The Countryman can stay in the mic input. The Input knob picks which one you hear.</li>
+                <li>Nothing plugged into the front Hi-Z jack while you do this.</li>
+                <li>Input on Line, Mode on LIMIT, Peak Reduction way up. Comp Gain sets the level coming back.</li>
+                <li>The x8p’s line outputs are on a DB25 connector, so it takes a DB25 to XLR breakout cable.</li>
+                <li>In Ableton, use External Audio Effect. Mute Apollo 1 in Console so you do not hear it twice.</li>
+                <li>Start with the speakers down. Afterward, the guitar sheet gets you home.</li>
+              </ul>
+            </details>
+            <details>
+              <summary>Crushing through the Tascam 388</summary>
+              <ul>
+                <li>To blend it underneath, do not roll tape. Push the drums into its inputs and record its output. Tape drifts, and drifting drums sound hollow together.</li>
+                <li>Recording to tape is great when the tape version is the only drums.</li>
+                <li>Never send the track you are recording back into the 388. It will howl.</li>
+              </ul>
+            </details>
+
+            <h3>5. Make room in the bass</h3>
             <p>
               Kick and bass fight over the same low end. So every time the drums hit, the bass dips
               1 to 2 dB for a split second. The drums punch through without getting louder. Use it
