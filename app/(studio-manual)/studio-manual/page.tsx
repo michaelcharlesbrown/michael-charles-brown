@@ -86,6 +86,29 @@ export default function StudioManualPage() {
             <h2>Session Setup</h2>
             <p className={styles.lead}>Everything ready before the idea shows up.</p>
 
+            <div className={`${styles.callout} ${styles.warning}`}>
+              <strong>First thing, every time: mute the inputs in UAD Console.</strong> Otherwise you
+              hear everything twice, once through Console and once through Ableton.
+            </div>
+            <ul>
+              <li>
+                <strong>What it sounds like:</strong> crackly, overloaded, or hollow, even though the
+                input levels look fine. It ruined the guitar sound for years.
+              </li>
+              <li>
+                <strong>Muting is safe.</strong> It only changes what you hear. The signal still
+                reaches Ableton and still records.
+              </li>
+              <li>
+                <strong>Make it stick:</strong> save a Console session with the inputs muted, and open
+                that one.
+              </li>
+              <li>
+                <strong>Playing feels late?</strong> Lower the buffer size in Ableton’s audio settings
+                while recording. Raise it again for mixing.
+              </li>
+            </ul>
+
             <h3>Starting a song</h3>
             <ol>
               <li>Open the template from Templates in Ableton’s browser.</li>
@@ -166,11 +189,6 @@ export default function StudioManualPage() {
               <li>Reference tracks skip the mastering chain.</li>
               <li>Use VST3 versions when there is a choice.</li>
             </ul>
-            <div className={styles.callout}>
-              <strong>Hear yourself once.</strong> Monitor through Apollo Console or through
-              Ableton, never both. Two copies a hair apart sound hollow, and it looks exactly like
-              a phase problem.
-            </div>
           </section>
 
           <section id="line-in">
